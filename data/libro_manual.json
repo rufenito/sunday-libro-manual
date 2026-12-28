@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "LIBRO_MANUAL_Y_BOT_DAPP_1_1",
-  "actualizado_local": "2026-12-28 00:40:01 -04:00",
-  "actualizado_utc": "2026-12-28T04:40:01.178777+00:00",
+  "actualizado_local": "2026-12-28 00:40:07 -04:00",
+  "actualizado_utc": "2026-12-28T04:40:07.690222+00:00",
   "cuenta": {
     "alias": "SUNDAY 4.0 • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -1417,17 +1417,27 @@
   "bot": {
     "estado": {
       "activo": true,
-      "actualizado_local": "2026-12-28 00:39:55 -04:00",
+      "actualizado_local": "2026-12-28 00:40:06 -04:00",
       "directiva_riesgo": "MICRO_CAPITAL_MAX_4.50_USD_HASTA_150_USD_CON_TS",
       "tope_microcapital_usd": 4.5,
       "umbral_actual": 0.55,
       "racha_perdidas_actual": 0,
-      "senales_auditadas_total": 54,
+      "senales_auditadas_total": 55,
       "miembros_activos_n": 28,
       "ordenes_limit_n": 1,
       "presupuesto_diario_usd": 22.64,
       "presupuesto_disponible_usd": 22.64,
       "ultimas_senales": [
+        {
+          "fecha_local": "2026-12-28 00:40:00",
+          "activo": "BTCUSD",
+          "tf": "M5",
+          "estrategia": "S4_OB_REENTRY",
+          "lado": "SELL",
+          "prob_ml": 0.394,
+          "decision": "DESCARTADA_ML",
+          "motivo": "prob=0.394 < umb=0.55"
+        },
         {
           "fecha_local": "2026-12-28 00:35:02",
           "activo": "BTCUSD",
@@ -1497,16 +1507,6 @@
           "prob_ml": 0.408,
           "decision": "DESCARTADA_ML",
           "motivo": "prob=0.408 < umb=0.55"
-        },
-        {
-          "fecha_local": "2026-12-28 00:00:04",
-          "activo": "US_SP_500",
-          "tf": "M5",
-          "estrategia": "S4_OB_REENTRY",
-          "lado": "BUY",
-          "prob_ml": 0.443,
-          "decision": "DESCARTADA_ML",
-          "motivo": "prob=0.443 < umb=0.55"
         }
       ]
     },
