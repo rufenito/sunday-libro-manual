@@ -425,14 +425,16 @@
           {
             label: 'Manual ($)',
             data: dias.map((x) => x.pnl_manual_usd ?? x.pnl_usd),
-            backgroundColor: dias.map((x) => ((x.pnl_manual_usd ?? x.pnl_usd) >= 0 ? 'rgba(16,185,129,0.8)' : 'rgba(244,63,94,0.8)')),
+            backgroundColor: dias.map((x) => ((x.pnl_manual_usd ?? x.pnl_usd) >= 0 ? 'rgba(16,185,129,0.85)' : 'rgba(244,63,94,0.85)')),
             borderRadius: 6,
+            maxBarThickness: 44,
           },
           {
             label: 'Bot SUNDAY 4.0 ($)',
             data: dias.map((x) => x.pnl_bot_usd ?? 0),
             backgroundColor: dias.map((x) => ((x.pnl_bot_usd ?? 0) >= 0 ? 'rgba(56,189,248,0.85)' : 'rgba(245,158,11,0.85)')),
             borderRadius: 6,
+            maxBarThickness: 44,
           },
         ],
       },
@@ -443,7 +445,7 @@
           legend: { display: true, labels: { color: '#cbd5e1', font: { size: 11 } } },
         },
         scales: {
-          ...CHART_BASE_OPTS.scales,
+          x: { ...CHART_BASE_OPTS.scales.x, offset: true },
           y: { ...CHART_BASE_OPTS.scales.y, beginAtZero: true },
         },
       },
@@ -1121,7 +1123,7 @@
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
         btn.classList.add('active');
         $(`tab-${btn.dataset.tab}`).classList.add('active');
-        if (state.data) setTimeout(() => Object.values(state.charts).forEach((c) => c && c.resize()), 40);
+        if (state.data) setTimeout(() => Object.values(state.charts).forEach((c) => { if (c) { c.resize(); c.update('none'); } }), 50);
       });
     });
 
