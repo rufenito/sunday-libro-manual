@@ -125,11 +125,11 @@
       $('day-note-input').readOnly = false;
       $('day-note-hint').textContent = 'Editable (guarda en SQLite local)';
     } else {
-      modeLabel.textContent = 'WEB 24/7 (GITHUB PAGES)';
+      modeLabel.textContent = 'WEB 24/7 • SYNC 2H';
       $('btn-publish').classList.add('hidden');
       $('day-note-actions').classList.add('hidden');
       $('day-note-input').readOnly = true;
-      $('day-note-hint').textContent = 'Sincronizado desde terminal local';
+      $('day-note-hint').textContent = 'Sincronizado automáticamente cada 2 horas';
     }
 
     const blk = a.bloque || {};
@@ -1181,9 +1181,24 @@
       saveNote(`DIA:${state.selectedDate}`, 'DIA', $('day-note-input').value, $('day-note-tag').value);
     });
 
+    let lastWebFetchMs = Date.now();
+    // Local: refresco en vivo cada 15s | Web 24/7: comprueba nuevos datos cada 5 min (para captar cada ciclo 2h sin recargar)
     setInterval(() => {
-      if (state.isLocalApi && !document.hidden) loadSnapshot(false);
+      if (document.hidden) return;
+      if (state.isLocalApi) {
+        loadSnapshot(false);
+      } else if ((Date.now() - lastWebFetchMs) >= 300000) {
+        lastWebFetchMs = Date.now();
+        loadSnapshot(false);
+      }
     }, 15000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !state.isLocalApi && (Date.now() - lastWebFetchMs) >= 60000) {
+        lastWebFetchMs = Date.now();
+        loadSnapshot(false);
+      }
+    });
   }
 
   window.addEventListener('DOMContentLoaded', () => {
