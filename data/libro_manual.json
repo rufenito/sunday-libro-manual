@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "LIBRO_MANUAL_Y_BOT_DAPP_1_1",
-  "actualizado_local": "2026-12-28 17:15:16 -04:00",
-  "actualizado_utc": "2026-12-28T21:15:16.253119+00:00",
+  "actualizado_local": "2026-12-28 17:15:38 -04:00",
+  "actualizado_utc": "2026-12-28T21:15:38.667290+00:00",
   "cuenta": {
     "alias": "SUNDAY 4.0 • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -13,10 +13,10 @@
     "capital_inicial_ciclo_usd": 51.79,
     "ancla_local": "2026-12-27T21:25:00-04:00",
     "balance_usd": 154.6,
-    "equity_usd": 184.85,
-    "flotante_manual_usd": 33.41,
+    "equity_usd": 185.41,
+    "flotante_manual_usd": 33.97,
     "flotante_bot_usd": -3.16,
-    "flotante_total_usd": 30.25,
+    "flotante_total_usd": 30.81,
     "posiciones_abiertas_n": 4,
     "posiciones_abiertas_bot_n": 2,
     "ordenes_limit_bot_n": 0,
@@ -1896,11 +1896,11 @@
       "estrategia": "DISCRECIONAL",
       "volume": 10.0,
       "price_open": 60208.8,
-      "price_current": 60681.19,
+      "price_current": 60689.19,
       "sl": 60571.27,
       "tp": 60831.67,
       "swap": 0.0,
-      "profit_usd": 29.03,
+      "profit_usd": 29.52,
       "open_local": "2026-12-28 12:26:33"
     },
     {
@@ -1928,11 +1928,11 @@
       "estrategia": "DISCRECIONAL",
       "volume": 0.1,
       "price_open": 27963.4,
-      "price_current": 27961.55,
+      "price_current": 27960.8,
       "sl": 28002.82,
       "tp": 27718.91,
       "swap": 0.0,
-      "profit_usd": 0.19,
+      "profit_usd": 0.26,
       "open_local": "2026-12-28 17:05:42"
     }
   ],
@@ -4884,7 +4884,7 @@
   "bot": {
     "estado": {
       "activo": true,
-      "actualizado_local": "2026-12-28 17:15:15 -04:00",
+      "actualizado_local": "2026-12-28 17:15:35 -04:00",
       "directiva_riesgo": "SUNDAY_4_0_PURA_20PCT_Y_BE_TRAILING",
       "tope_microcapital_usd": 4.5,
       "umbral_actual": 0.55,
