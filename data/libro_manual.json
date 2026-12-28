@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "LIBRO_MANUAL_Y_BOT_DAPP_1_1",
-  "actualizado_local": "2026-12-28 00:41:52 -04:00",
-  "actualizado_utc": "2026-12-28T04:41:52.382792+00:00",
+  "actualizado_local": "2026-12-28 00:41:57 -04:00",
+  "actualizado_utc": "2026-12-28T04:41:57.701793+00:00",
   "cuenta": {
     "alias": "SUNDAY 4.0 • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -1417,7 +1417,7 @@
   "bot": {
     "estado": {
       "activo": true,
-      "actualizado_local": "2026-12-28 00:41:50 -04:00",
+      "actualizado_local": "2026-12-28 00:41:55 -04:00",
       "directiva_riesgo": "MICRO_CAPITAL_MAX_4.50_USD_HASTA_150_USD_CON_TS",
       "tope_microcapital_usd": 4.5,
       "umbral_actual": 0.55,
