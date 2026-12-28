@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "LIBRO_MANUAL_Y_BOT_DAPP_1_1",
-  "actualizado_local": "2026-12-28 10:10:42 -04:00",
-  "actualizado_utc": "2026-12-28T14:10:42.478569+00:00",
+  "actualizado_local": "2026-12-28 10:32:47 -04:00",
+  "actualizado_utc": "2026-12-28T14:32:47.944411+00:00",
   "cuenta": {
     "alias": "SUNDAY 4.0 • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -12,12 +12,12 @@
     "es_cuenta_real": true,
     "capital_inicial_ciclo_usd": 51.79,
     "ancla_local": "2026-12-27T21:25:00-04:00",
-    "balance_usd": 120.21,
-    "equity_usd": 121.2,
-    "flotante_manual_usd": 1.53,
-    "flotante_bot_usd": -0.54,
-    "flotante_total_usd": 0.99,
-    "posiciones_abiertas_n": 1,
+    "balance_usd": 127.26,
+    "equity_usd": 138.34,
+    "flotante_manual_usd": 11.88,
+    "flotante_bot_usd": -0.8,
+    "flotante_total_usd": 11.08,
+    "posiciones_abiertas_n": 3,
     "posiciones_abiertas_bot_n": 2,
     "ordenes_limit_bot_n": 0,
     "pnl_hoy_usd": 26.47,
@@ -29,22 +29,31 @@
     "pnl_hoy_total_usd": 23.81
   },
   "auditoria": {
-    "cuadre_verificado": true,
+    "cuadre_verificado": false,
     "balance_reconstruido_usd": 120.21,
-    "balance_mt5_usd": 120.21,
-    "diferencia_usd": 0.0,
+    "balance_mt5_usd": 127.26,
+    "diferencia_usd": -7.05,
     "n_trades_manual": 19,
     "pnl_manual_usd": 71.08,
     "n_trades_bot": 1,
     "pnl_bot_usd": -2.66,
-    "hash_datos": "ee94d8039468e7f5d8b4c65f4d72109639f87ffa0e9a1d4d985e3eab5467c71a",
+    "hash_datos": "c908c4917e1e3dc5120213b3e1ed2c14392c8c286e28554b6ff29ca414a10e39",
     "bloque": {
-      "bloque_n": 15,
-      "hash_actual": "ee94d8039468e7f5:aabd8d501158c57bb9ef98d671dc0c224e664fc11cac10bd",
-      "hash_previo": "b29c1780ee01d242:3848dd4449e54b09cc552ecd52c9200f4b66b9052e3c9ab2",
-      "sellado_local": "2026-12-28 10:10:42"
+      "bloque_n": 16,
+      "hash_actual": "c908c4917e1e3dc5:2c9537176f45f0d1ce5e52fb274919e5ca645779d9f5c524",
+      "hash_previo": "ee94d8039468e7f5:aabd8d501158c57bb9ef98d671dc0c224e664fc11cac10bd",
+      "sellado_local": "2026-12-28 10:32:47"
     },
     "cadena_bloques": [
+      {
+        "id": 16,
+        "fecha_local": "2026-12-28 10:32:47",
+        "n_trades": 20,
+        "balance_usd": 127.26,
+        "pnl_neto_usd": 68.42,
+        "hash_snapshot": "c908c4917e1e3dc5:2c9537176f45f0d1ce5e52fb274919e5ca645779d9f5c524",
+        "hash_previo": "ee94d8039468e7f5:aabd8d501158c57bb9ef98d671dc0c224e664fc11cac10bd"
+      },
       {
         "id": 15,
         "fecha_local": "2026-12-28 10:10:42",
@@ -107,15 +116,6 @@
         "pnl_neto_usd": 52.49,
         "hash_snapshot": "c8d65de3bdde6ec0:b38bf84d8e9a3a8ee4e72e815792f33bac367ff74ffd8895",
         "hash_previo": "c0a43f2060ef1fe9:75d9d2293d4be6d923b40efc7fe0b660a929958cdb629ef7"
-      },
-      {
-        "id": 8,
-        "fecha_local": "2026-12-28 08:24:26",
-        "n_trades": 14,
-        "balance_usd": 115.94,
-        "pnl_neto_usd": 55.98,
-        "hash_snapshot": "c0a43f2060ef1fe9:75d9d2293d4be6d923b40efc7fe0b660a929958cdb629ef7",
-        "hash_previo": "0124e472a3725d66:2cc4c53654f11ef7cffe14ff3639cd0072f20718d50e3eb4"
       }
     ]
   },
@@ -1031,12 +1031,44 @@
       "estrategia": "DISCRECIONAL",
       "volume": 0.1,
       "price_open": 26424.75,
-      "price_current": 26439.05,
+      "price_current": 26444.05,
       "sl": 26395.99,
       "tp": 26887.27,
       "swap": 0.0,
-      "profit_usd": 1.53,
+      "profit_usd": 2.06,
       "open_local": "2026-12-28 09:08:20"
+    },
+    {
+      "origen": "MANUAL",
+      "trade_id": "LIVE-845815",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "volume": 0.01,
+      "price_open": 3594.51,
+      "price_current": 3587.77,
+      "sl": 3593.68,
+      "tp": 3574.3,
+      "swap": 0.0,
+      "profit_usd": 6.74,
+      "open_local": "2026-12-28 10:22:18"
+    },
+    {
+      "origen": "MANUAL",
+      "trade_id": "LIVE-F1EC76",
+      "symbol": "US Tech 100",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "volume": 0.1,
+      "price_open": 27823.35,
+      "price_current": 27792.55,
+      "sl": 27877.77,
+      "tp": 27520.31,
+      "swap": 0.0,
+      "profit_usd": 3.08,
+      "open_local": "2026-12-28 10:30:03"
     }
   ],
   "trades": [
@@ -2174,17 +2206,67 @@
   "bot": {
     "estado": {
       "activo": true,
-      "actualizado_local": "2026-12-28 10:10:39 -04:00",
+      "actualizado_local": "2026-12-28 10:32:43 -04:00",
       "directiva_riesgo": "MICRO_CAPITAL_MAX_4.50_USD_HASTA_150_USD_CON_TS",
       "tope_microcapital_usd": 4.5,
       "umbral_actual": 0.55,
       "racha_perdidas_actual": 1,
-      "senales_auditadas_total": 193,
+      "senales_auditadas_total": 198,
       "miembros_activos_n": 28,
       "ordenes_limit_n": 0,
       "presupuesto_diario_usd": 24.57,
       "presupuesto_disponible_usd": 21.91,
       "ultimas_senales": [
+        {
+          "fecha_local": "2026-12-28 10:30:00",
+          "activo": "MSFT",
+          "tf": "M30",
+          "estrategia": "MAS_TDD_V2",
+          "lado": "BUY",
+          "prob_ml": 0.845,
+          "decision": "VETO_CRO",
+          "motivo": "Lote autorizado = 0 (SL en vmin excede tope micro-capital $4.50 + TS asegurado $0.00)."
+        },
+        {
+          "fecha_local": "2026-12-28 10:30:00",
+          "activo": "XAUUSD",
+          "tf": "M5",
+          "estrategia": "AQUARIUS",
+          "lado": "SELL",
+          "prob_ml": 0.562,
+          "decision": "VETO_CRO",
+          "motivo": "Lote autorizado = 0 (SL en vmin excede tope micro-capital $4.50 + TS asegurado $0.00)."
+        },
+        {
+          "fecha_local": "2026-12-28 10:25:01",
+          "activo": "XAUUSD",
+          "tf": "M5",
+          "estrategia": "AQUARIUS",
+          "lado": "SELL",
+          "prob_ml": 0.0,
+          "decision": "VETO_COOLDOWN_POST_SL",
+          "motivo": "Cooldown post-SL activo en XAUUSD M5 SELL (32s restantes)"
+        },
+        {
+          "fecha_local": "2026-12-28 10:25:01",
+          "activo": "XAUUSD",
+          "tf": "M5",
+          "estrategia": "S4_OB_REENTRY",
+          "lado": "SELL",
+          "prob_ml": 0.0,
+          "decision": "VETO_COOLDOWN_POST_SL",
+          "motivo": "Cooldown post-SL activo en XAUUSD M5 SELL (32s restantes)"
+        },
+        {
+          "fecha_local": "2026-12-28 10:15:02",
+          "activo": "US_SP_500",
+          "tf": "M5",
+          "estrategia": "MAS_SWING_T",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SMC_MURO_POI_OPUESTO",
+          "motivo": "BUY debajo/dentro de resistencia SMC fresca IFVG [7411.50..7413.74] (respeto=44.4%)"
+        },
         {
           "fecha_local": "2026-12-28 10:10:29",
           "activo": "BTCUSD",
@@ -2214,56 +2296,6 @@
           "prob_ml": 0.421,
           "decision": "DESCARTADA_ML",
           "motivo": "prob=0.421 < umb=0.55"
-        },
-        {
-          "fecha_local": "2026-12-28 10:01:06",
-          "activo": "META",
-          "tf": "H1",
-          "estrategia": "AQUARIUS",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SPREAD",
-          "motivo": "spread/SL=0.27"
-        },
-        {
-          "fecha_local": "2026-12-28 10:01:06",
-          "activo": "META",
-          "tf": "H1",
-          "estrategia": "MAS_SWING_T",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SMC_MURO_POI_OPUESTO",
-          "motivo": "BUY debajo/dentro de resistencia SMC fresca MITIGATION_BLOCK [725.07..733.20] (respeto=42.7%)"
-        },
-        {
-          "fecha_local": "2026-12-28 10:01:06",
-          "activo": "META",
-          "tf": "H1",
-          "estrategia": "S3_FVG_MITIGATION",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SPREAD",
-          "motivo": "spread/SL=0.27"
-        },
-        {
-          "fecha_local": "2026-12-28 10:00:30",
-          "activo": "MSFT",
-          "tf": "H1",
-          "estrategia": "PATRON_CHARTISTA",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SMC_MURO_POI_OPUESTO",
-          "motivo": "BUY debajo/dentro de resistencia SMC fresca BREAKER_BLOCK [462.79..465.77] (respeto=48.5%)"
-        },
-        {
-          "fecha_local": "2026-12-28 10:00:30",
-          "activo": "MSFT",
-          "tf": "H1",
-          "estrategia": "PATRON_DE_VELAS",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SMC_MURO_POI_OPUESTO",
-          "motivo": "BUY debajo/dentro de resistencia SMC fresca BREAKER_BLOCK [462.79..465.77] (respeto=48.5%)"
         }
       ]
     },
@@ -2418,11 +2450,11 @@
         "estrategia": "LRADAR",
         "volume": 0.01,
         "price_open": 1.2784,
-        "price_current": 1.27795,
+        "price_current": 1.27759,
         "sl": 1.28138,
         "tp": 1.26133,
         "swap": 0.0,
-        "profit_usd": 0.45,
+        "profit_usd": 0.81,
         "open_local": "2026-12-28 09:11:58"
       },
       {
@@ -2434,11 +2466,11 @@
         "estrategia": "MASCRT",
         "volume": 0.1,
         "price_open": 8388.53,
-        "price_current": 8397.86,
+        "price_current": 8403.61,
         "sl": 8425.52,
         "tp": 8016.96,
         "swap": 0.0,
-        "profit_usd": -0.99,
+        "profit_usd": -1.61,
         "open_local": "2026-12-28 04:00:08"
       }
     ],
