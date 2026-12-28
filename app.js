@@ -284,6 +284,7 @@
   const CHART_BASE_OPTS = {
     responsive: true,
     maintainAspectRatio: false,
+    layout: { padding: { left: 10, right: 10, top: 6, bottom: 2 } },
     interaction: { mode: 'index', intersect: false },
     plugins: {
       legend: { display: false },
@@ -391,7 +392,13 @@
           borderRadius: 6,
         }],
       },
-      options: CHART_BASE_OPTS,
+      options: {
+        ...CHART_BASE_OPTS,
+        scales: {
+          ...CHART_BASE_OPTS.scales,
+          y: { ...CHART_BASE_OPTS.scales.y, beginAtZero: true },
+        },
+      },
     });
 
     // Symbols chart
