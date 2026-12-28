@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUNDAY 4.0 • Libro Cuantitativo Manual</title>
+  <title>SUNDAY 4.0 • Libro Cuantitativo (Manual + Bot)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -70,16 +70,16 @@
 
       <article class="kpi-card glass">
         <div class="kpi-head">
-          <span>PnL Neto Ciclo</span>
+          <span>PnL Manual vs Bot</span>
           <span class="kpi-tag" id="kpi-exp">Exp $0.00/tr</span>
         </div>
         <div class="kpi-value mono" id="kpi-net-pnl">$0.00</div>
-        <div class="kpi-sub mono" id="kpi-gross">Bruto +$0.00 / -$0.00</div>
+        <div class="kpi-sub mono" id="kpi-gross">Manual $0.00 • Bot $0.00</div>
       </article>
 
       <article class="kpi-card glass">
         <div class="kpi-head">
-          <span>Profit Factor</span>
+          <span>Profit Factor (Man)</span>
           <span class="kpi-tag" id="kpi-payoff">Payoff 0.00x</span>
         </div>
         <div class="kpi-value mono" id="kpi-pf">0.00</div>
@@ -88,7 +88,7 @@
 
       <article class="kpi-card glass">
         <div class="kpi-head">
-          <span>Win Rate</span>
+          <span>Win Rate (Man)</span>
           <span class="kpi-tag" id="kpi-streak">Racha 0</span>
         </div>
         <div class="kpi-value mono" id="kpi-wr">0.00%</div>
@@ -105,27 +105,30 @@
       </article>
     </section>
 
-    <!-- POSICIONES ABIERTAS EN VIVO -->
+    <!-- POSICIONES ABIERTAS EN VIVO (MANUAL + BOT + LIMIT) -->
     <section class="live-strip glass" id="live-positions-section">
       <div class="live-strip-head">
         <div class="live-strip-title">
           <span class="pulse-dot dot-cyan"></span>
-          <strong>Posiciones Manuales Abiertas</strong>
-          <span class="pill-count mono" id="open-count">0</span>
+          <strong>Actividad Viva MT5</strong>
+          <span class="pill-count mono" id="open-count">Manual 0</span>
+          <span class="pill-count pill-bot mono" id="open-bot-count">Bot 0</span>
+          <span class="pill-count pill-limit mono" id="limit-bot-count">Limit Bot 0</span>
         </div>
-        <div class="live-strip-meta mono" id="open-floating">Flotante manual: $0.00</div>
+        <div class="live-strip-meta mono" id="open-floating">Flotante Manual: $0.00 • Bot: $0.00</div>
       </div>
       <div id="open-positions-body" class="open-positions-empty">
-        Sin posiciones manuales abiertas en este momento.
+        Sin posiciones abiertas en este momento.
       </div>
     </section>
 
     <!-- NAVEGACION POR PESTAÑAS -->
     <nav class="tabs-bar glass" role="tablist">
       <button class="tab-btn active" data-tab="resumen" role="tab">Resumen &amp; Curvas</button>
-      <button class="tab-btn" data-tab="diario" role="tab">Libro Diario (Calendario)</button>
+      <button class="tab-btn" data-tab="diario" role="tab">Libro Diario (Manual + Bot)</button>
+      <button class="tab-btn" data-tab="bot" role="tab">Bot SUNDAY 4.0</button>
       <button class="tab-btn" data-tab="analisis" role="tab">Activos &amp; Horarios</button>
-      <button class="tab-btn" data-tab="bitacora" role="tab">Bitácora de Trades</button>
+      <button class="tab-btn" data-tab="bitacora" role="tab">Bitácora Manual</button>
       <button class="tab-btn" data-tab="auditoria" role="tab">Auditoría &amp; SHA-256</button>
     </nav>
 
@@ -190,14 +193,14 @@
       </section>
     </main>
 
-    <!-- TAB 2: LIBRO DIARIO (CALENDARIO) -->
+    <!-- TAB 2: LIBRO DIARIO (CALENDARIO UNIFICADO MANUAL + BOT) -->
     <section class="tab-panel" id="tab-diario">
       <div class="daily-top-grid">
         <article class="panel glass">
           <div class="panel-head">
             <div>
-              <h2>Calendario Operativo Diario</h2>
-              <p class="panel-sub">Haz clic en cualquier día con operaciones para abrir su expediente completo</p>
+              <h2>Calendario Diario — Manual vs. Bot</h2>
+              <p class="panel-sub">Cada día muestra el Total + desglose M (Manual) y B (Bot). Haz clic para abrir el expediente.</p>
             </div>
             <div class="cal-nav">
               <button class="btn btn-ghost btn-sm" id="cal-prev">◀</button>
@@ -214,8 +217,8 @@
         <article class="panel glass">
           <div class="panel-head">
             <div>
-              <h2>Rendimiento Diario</h2>
-              <p class="panel-sub">PnL neto cerrado por jornada operativa (UTC-4)</p>
+              <h2>Rendimiento Diario Comparativo</h2>
+              <p class="panel-sub">PnL neto diario Manual vs. Bot SUNDAY 4.0 (UTC-4)</p>
             </div>
           </div>
           <div class="chart-wrap">
@@ -252,6 +255,7 @@
           <table class="data-table">
             <thead>
               <tr>
+                <th>Origen</th>
                 <th>#</th>
                 <th>Hora Cierre</th>
                 <th>Activo</th>
@@ -259,7 +263,7 @@
                 <th>Vol</th>
                 <th>Entrada → Salida</th>
                 <th>Dur.</th>
-                <th>Gestión</th>
+                <th>Gestión / Estrategia</th>
                 <th class="num">PnL Neto</th>
               </tr>
             </thead>
@@ -268,10 +272,10 @@
         </div>
       </article>
 
-      <!-- TABLA HISTORICA DE TODOS LOS DIAS -->
+      <!-- TABLA HISTORICA DE TODOS LOS DIAS (MANUAL + BOT + TOTAL) -->
       <article class="panel glass">
         <div class="panel-head">
-          <h3>Resumen Histórico por Día</h3>
+          <h3>Resumen Histórico Diario (Manual + Bot)</h3>
           <span class="micro-tag" id="days-count-tag">0 días</span>
         </div>
         <div class="table-wrap">
@@ -281,13 +285,12 @@
                 <th>Fecha</th>
                 <th class="num">Bal. Inicio</th>
                 <th class="num">Bal. Fin</th>
-                <th class="num">Trades</th>
-                <th class="num">W / L</th>
-                <th class="num">WR%</th>
-                <th class="num">PF</th>
-                <th class="num">Max DD</th>
+                <th class="num">Manual ($ / N)</th>
+                <th class="num">Bot ($ / N)</th>
+                <th class="num">Total Día ($)</th>
                 <th class="num">ROI Día</th>
-                <th class="num">PnL Neto</th>
+                <th class="num">WR%</th>
+                <th class="num">Max DD</th>
               </tr>
             </thead>
             <tbody id="days-table-body"></tbody>
@@ -296,13 +299,180 @@
       </article>
     </section>
 
-    <!-- TAB 3: ACTIVOS & HORARIOS -->
+    <!-- TAB 3: BOT SUNDAY 4.0 (APARTADO DEDICADO + CALENDARIO BOT) -->
+    <section class="tab-panel" id="tab-bot">
+      <!-- KPI STRIP DEL BOT -->
+      <section class="kpi-grid" aria-label="Indicadores Bot SUNDAY 4.0">
+        <article class="kpi-card glass">
+          <div class="kpi-head"><span>PnL Neto Bot</span><span class="kpi-tag" id="bot-kpi-exp">Exp $0.00</span></div>
+          <div class="kpi-value mono" id="bot-kpi-net">$0.00</div>
+          <div class="kpi-sub mono" id="bot-kpi-gross">Bruto +$0.00 / -$0.00</div>
+        </article>
+        <article class="kpi-card glass">
+          <div class="kpi-head"><span>Ganancia TWR Bot</span><span class="kpi-tag" id="bot-kpi-hoy">Hoy $0.00</span></div>
+          <div class="kpi-value mono" id="bot-kpi-twr">+0.00%</div>
+          <div class="kpi-sub mono" id="bot-kpi-mes">Mes $0.00 • 7d $0.00</div>
+        </article>
+        <article class="kpi-card glass">
+          <div class="kpi-head"><span>Profit Factor Bot</span><span class="kpi-tag" id="bot-kpi-payoff">Payoff 0.00x</span></div>
+          <div class="kpi-value mono" id="bot-kpi-pf">0.00</div>
+          <div class="kpi-sub mono" id="bot-kpi-avg">AvgW $0.00 • AvgL $0.00</div>
+        </article>
+        <article class="kpi-card glass">
+          <div class="kpi-head"><span>Win Rate Bot</span><span class="kpi-tag" id="bot-kpi-streak">Racha 0</span></div>
+          <div class="kpi-value mono" id="bot-kpi-wr">0.00%</div>
+          <div class="kpi-sub mono" id="bot-kpi-wl">0 trades (0W / 0L)</div>
+        </article>
+        <article class="kpi-card glass">
+          <div class="kpi-head"><span>Órdenes &amp; Vivo</span><span class="kpi-tag" id="bot-kpi-limit-tag">0 Limit</span></div>
+          <div class="kpi-value mono cyan" id="bot-kpi-live">0 abiertas</div>
+          <div class="kpi-sub mono" id="bot-kpi-flot">Flotante Bot: $0.00</div>
+        </article>
+        <article class="kpi-card glass">
+          <div class="kpi-head"><span>Motor &amp; CRO</span><span class="kpi-tag" id="bot-kpi-umb">Umb 0.55</span></div>
+          <div class="kpi-value mono" id="bot-kpi-senales">0 señales</div>
+          <div class="kpi-sub mono" id="bot-kpi-tope">Tope SL: $4.50 • 0 activos</div>
+        </article>
+      </section>
+
+      <!-- CALENDARIO DEL BOT + GRAFICO DIARIO DEL BOT -->
+      <div class="daily-top-grid">
+        <article class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2>Calendario Diario del Bot SUNDAY 4.0</h2>
+              <p class="panel-sub">Rendimiento diario exclusivo de operaciones ejecutadas por el bot</p>
+            </div>
+            <div class="cal-nav">
+              <button class="btn btn-ghost btn-sm" id="bot-cal-prev">◀</button>
+              <span class="cal-month-label mono" id="bot-cal-month-label">Diciembre 2026</span>
+              <button class="btn btn-ghost btn-sm" id="bot-cal-next">▶</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+          <div class="cal-grid" id="bot-cal-grid"></div>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2>Curva &amp; Diario del Bot</h2>
+              <p class="panel-sub">Evolución de PnL cerrado exclusivo del bot</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-bot-daily"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <!-- ORDENES LIMIT ACTIVAS + POSICIONES ABIERTAS BOT + ESTADISTICAS BOT -->
+      <div class="charts-row">
+        <article class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2>Órdenes Limit &amp; Posiciones Abiertas del Bot</h2>
+              <p class="panel-sub">Radar Limit POI y exposición viva del bot en MT5</p>
+            </div>
+            <span class="micro-tag" id="bot-status-pill">Motor Activo</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Tipo</th><th>Activo</th><th>TF / Estrategia</th><th class="num">Vol</th><th class="num">Precio</th><th class="num">SL</th><th class="num">TP</th><th>Creada</th></tr>
+              </thead>
+              <tbody id="bot-limits-body"></tbody>
+            </table>
+          </div>
+          <div class="sub-divider"></div>
+          <h3 style="margin-bottom:8px;">Últimas Señales Auditadas por el Bot</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Hora</th><th>Activo</th><th>TF</th><th>Estrategia</th><th>Lado</th><th class="num">Prob ML</th><th>Decisión</th></tr>
+              </thead>
+              <tbody id="bot-signals-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-head">
+            <h3>Métricas Técnicas del Bot</h3>
+            <span class="micro-tag">CRO 0.75x</span>
+          </div>
+          <dl class="stat-list" id="stats-bot-detail"></dl>
+        </article>
+      </div>
+
+      <!-- DESGLOSE POR ACTIVO / ESTRATEGIA BOT + BITACORA BOT -->
+      <div class="charts-row">
+        <article class="panel glass">
+          <div class="panel-head"><h3>Rendimiento Bot por Estrategia</h3><span class="micro-tag">Por Módulo</span></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Estrategia (TF)</th><th class="num">Trades</th><th class="num">W/L</th><th class="num">WR%</th><th class="num">PF</th><th class="num">Exp.</th><th class="num">PnL Neto</th></tr>
+              </thead>
+              <tbody id="bot-strat-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-head"><h3>Rendimiento Bot por Activo</h3><span class="micro-tag">Instrumentos</span></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Activo</th><th class="num">Trades</th><th class="num">W/L</th><th class="num">WR%</th><th class="num">PF</th><th class="num">PnL Neto</th></tr>
+              </thead>
+              <tbody id="bot-sym-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel glass">
+        <div class="panel-head">
+          <div>
+            <h2>Bitácora de Operaciones Cerradas del Bot</h2>
+            <p class="panel-sub">Historial completo de operaciones ejecutadas por SUNDAY 4.0 desde el corte del ciclo</p>
+          </div>
+          <span class="micro-tag" id="bot-trades-count-tag">0 trades</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ID</th>
+                <th>Apertura → Cierre</th>
+                <th>Activo</th>
+                <th>TF / Estrategia</th>
+                <th>Lado</th>
+                <th class="num">Lote</th>
+                <th class="num">Entrada</th>
+                <th class="num">Salida</th>
+                <th class="num">Dur.</th>
+                <th>Cierre</th>
+                <th class="num">PnL Neto</th>
+              </tr>
+            </thead>
+            <tbody id="bot-ledger-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 4: ACTIVOS & HORARIOS -->
     <section class="tab-panel" id="tab-analisis">
       <div class="charts-row">
         <article class="panel glass">
           <div class="panel-head">
             <div>
-              <h2>PnL Neto por Activo</h2>
+              <h2>PnL Neto por Activo (Manual)</h2>
               <p class="panel-sub">Contribución real por instrumento</p>
             </div>
           </div>
@@ -360,7 +530,7 @@
 
       <article class="panel glass">
         <div class="panel-head">
-          <h2>Tabla Técnica Completa por Activo</h2>
+          <h2>Tabla Técnica Completa por Activo (Manual)</h2>
           <span class="micro-tag">Ordenada por PnL Neto</span>
         </div>
         <div class="table-wrap">
@@ -389,7 +559,7 @@
       </article>
     </section>
 
-    <!-- TAB 4: BITACORA DE TRADES -->
+    <!-- TAB 5: BITACORA DE TRADES MANUALES -->
     <section class="tab-panel" id="tab-bitacora">
       <article class="panel glass">
         <div class="panel-head wrap-head">
@@ -440,12 +610,12 @@
       </article>
     </section>
 
-    <!-- TAB 5: AUDITORIA & SHA-256 -->
+    <!-- TAB 6: AUDITORIA & SHA-256 -->
     <section class="tab-panel" id="tab-auditoria">
       <div class="charts-row">
         <article class="panel glass">
           <div class="panel-head">
-            <h2>Conciliación Contable MT5</h2>
+            <h2>Conciliación Contable MT5 (Manual + Bot)</h2>
             <span class="badge badge-verified" id="audit-badge">VERIFICADO</span>
           </div>
           <dl class="stat-list" id="audit-reconciliation"></dl>
@@ -460,7 +630,7 @@
             <span class="micro-tag">Ledger Inmutable</span>
           </div>
           <p class="panel-sub" style="margin-bottom:12px;">
-            Cada cierre de operación manual genera un bloque encadenado criptográficamente con el hash anterior para verificar que el historial publicado no ha sido alterado.
+            Cada cierre de operación (manual o del bot) genera un bloque encadenado criptográficamente con el hash anterior para verificar que el historial publicado no ha sido alterado.
           </p>
           <div class="table-wrap">
             <table class="data-table">
@@ -475,7 +645,7 @@
     </section>
 
     <footer class="footer mono">
-      <span>SUNDAY 4.0 exp • Libro Cuantitativo Manual (Solo Lectura MT5)</span>
+      <span>SUNDAY 4.0 exp • Libro Cuantitativo Cuenta Real (Manual + Bot • Solo Lectura MT5)</span>
       <span id="footer-updated">Actualizado: --</span>
     </footer>
   </div>

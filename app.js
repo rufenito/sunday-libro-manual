@@ -1,4 +1,4 @@
-/* SUNDAY 4.0 exp • Libro Cuantitativo Manual DApp */
+/* SUNDAY 4.0 exp • Libro Cuantitativo Cuenta Real (Manual + Bot) DApp */
 (() => {
   'use strict';
 
@@ -8,7 +8,9 @@
     equityMode: 'twr',
     ddMode: 'pct',
     calYear: 2026,
-    calMonth: 11, // 0-indexed (11 = Diciembre)
+    calMonth: 11,
+    botCalYear: 2026,
+    botCalMonth: 11,
     selectedDate: null,
     expandedTrades: new Set(),
     charts: {},
@@ -45,15 +47,13 @@
   }
 
   async function loadSnapshot(force = false) {
-    // 1) Intenta API local en vivo (/api/snapshot); si no existe (GitHub Pages), usa data/libro_manual.json
     const bust = `?t=${Date.now()}`;
     try {
       const url = force ? `/api/snapshot${bust}&refresh=1` : `/api/snapshot${bust}`;
       const res = await fetch(url, { cache: 'no-store' });
       if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
-        const json = await res.json();
         state.isLocalApi = true;
-        state.data = json;
+        state.data = await res.json();
         onDataLoaded();
         return;
       }
@@ -64,9 +64,8 @@
     try {
       const resStatic = await fetch(`data/libro_manual.json${bust}`, { cache: 'no-store' });
       if (!resStatic.ok) throw new Error(`HTTP ${resStatic.status}`);
-      const json = await resStatic.json();
       state.isLocalApi = false;
-      state.data = json;
+      state.data = await resStatic.json();
       onDataLoaded();
     } catch (err) {
       showToast(`No se pudo cargar el libro cuantitativo: ${err.message}`, 'err');
@@ -77,13 +76,14 @@
     const d = state.data;
     if (!d) return;
 
-    // Seleccionar mes/día más reciente al primer cargado
     if (!state.selectedDate && d.dias && d.dias.length > 0) {
       const lastDay = d.dias[d.dias.length - 1].fecha;
       state.selectedDate = lastDay;
       const [y, m] = lastDay.split('-').map(Number);
       state.calYear = y;
       state.calMonth = m - 1;
+      state.botCalYear = y;
+      state.botCalMonth = m - 1;
     }
 
     renderHeader(d);
@@ -94,6 +94,7 @@
     renderCalendar(d);
     renderDayDossier(d);
     renderDaysTable(d);
+    renderBotSection(d);
     renderAnalysisTables(d);
     populateSymbolFilter(d);
     renderLedger(d);
@@ -140,22 +141,24 @@
   function renderKPIs(d) {
     const c = d.cuenta;
     const m = d.metricas;
+    const mt = d.metricas_total || m;
+    const mb = (d.bot && d.bot.metricas) ? d.bot.metricas : { net_pnl_usd: 0, n_trades: 0 };
 
     $('kpi-base-cap').textContent = `Base ${fmtUsd(c.capital_inicial_ciclo_usd)}`;
     $('kpi-balance').textContent = fmtUsd(c.balance_usd);
-    $('kpi-equity').textContent = `Equity ${fmtUsd(c.equity_usd)} • Flot. ${fmtUsd(c.flotante_manual_usd, true)}`;
+    $('kpi-equity').textContent = `Equity ${fmtUsd(c.equity_usd)} • Flot. ${fmtUsd(c.flotante_total_usd ?? c.flotante_manual_usd, true)}`;
 
     const twrEl = $('kpi-twr');
-    twrEl.textContent = fmtPct(m.gain_twr_pct, true);
-    twrEl.className = `kpi-value mono ${clsVal(m.gain_twr_pct)}`;
-    $('kpi-abs-gain').textContent = `Abs ${fmtPct(m.gain_abs_pct, true)}`;
-    $('kpi-period-pnl').textContent = `Hoy ${fmtUsd(c.pnl_hoy_usd, true)} • Mes ${fmtUsd(c.pnl_mes_usd, true)}`;
+    twrEl.textContent = fmtPct(mt.gain_twr_pct, true);
+    twrEl.className = `kpi-value mono ${clsVal(mt.gain_twr_pct)}`;
+    $('kpi-abs-gain').textContent = `Abs ${fmtPct(mt.gain_abs_pct, true)}`;
+    $('kpi-period-pnl').textContent = `Hoy ${fmtUsd(c.pnl_hoy_total_usd ?? c.pnl_hoy_usd, true)} • Mes ${fmtUsd((c.pnl_mes_usd || 0) + (c.pnl_mes_bot_usd || 0), true)}`;
 
     const netEl = $('kpi-net-pnl');
-    netEl.textContent = fmtUsd(m.net_pnl_usd, true);
-    netEl.className = `kpi-value mono ${clsVal(m.net_pnl_usd)}`;
+    netEl.textContent = fmtUsd(mt.net_pnl_usd, true);
+    netEl.className = `kpi-value mono ${clsVal(mt.net_pnl_usd)}`;
     $('kpi-exp').textContent = `Exp ${fmtUsd(m.expectancy_usd, true)}/tr`;
-    $('kpi-gross').textContent = `Bruto +${fmtUsd(m.gross_profit_usd)} / -${fmtUsd(m.gross_loss_usd)}`;
+    $('kpi-gross').textContent = `Manual ${fmtUsd(m.net_pnl_usd, true)} (${m.n_trades}) • Bot ${fmtUsd(mb.net_pnl_usd, true)} (${mb.n_trades})`;
 
     const pfEl = $('kpi-pf');
     pfEl.textContent = m.profit_factor >= 99 ? '∞' : m.profit_factor.toFixed(2);
@@ -169,32 +172,41 @@
     $('kpi-wl-counts').textContent = `${m.n_trades} trades (${m.wins}W / ${m.losses}L / ${m.be}BE)`;
 
     const ddEl = $('kpi-dd');
-    ddEl.textContent = `-${fmtUsd(m.max_dd_usd)}`;
-    ddEl.className = `kpi-value mono ${m.max_dd_usd > 0 ? 'neg' : 'neu'}`;
-    $('kpi-recovery').textContent = `Rec ${m.recovery_factor >= 99 ? '∞' : m.recovery_factor.toFixed(2)}`;
-    $('kpi-dd-pct').textContent = `${m.max_dd_pct.toFixed(2)}% • Calmar ${m.calmar_ratio >= 99 ? '∞' : m.calmar_ratio.toFixed(2)}`;
+    ddEl.textContent = `-${fmtUsd(mt.max_dd_usd)}`;
+    ddEl.className = `kpi-value mono ${mt.max_dd_usd > 0 ? 'neg' : 'neu'}`;
+    $('kpi-recovery').textContent = `Rec ${mt.recovery_factor >= 99 ? '∞' : mt.recovery_factor.toFixed(2)}`;
+    $('kpi-dd-pct').textContent = `${mt.max_dd_pct.toFixed(2)}% • Calmar ${mt.calmar_ratio >= 99 ? '∞' : mt.calmar_ratio.toFixed(2)}`;
   }
 
   function renderOpenPositions(d) {
-    const list = d.posiciones_abiertas || [];
-    $('open-count').textContent = String(list.length);
-    const fl = Number(d.cuenta.flotante_manual_usd || 0);
+    const manOpen = d.posiciones_abiertas || [];
+    const botOpen = (d.bot && d.bot.posiciones_abiertas) ? d.bot.posiciones_abiertas : [];
+    const botLim = (d.bot && d.bot.ordenes_pendientes) ? d.bot.ordenes_pendientes : [];
+    const allOpen = [...manOpen, ...botOpen];
+
+    $('open-count').textContent = `Manual ${manOpen.length}`;
+    $('open-bot-count').textContent = `Bot ${botOpen.length}`;
+    $('limit-bot-count').textContent = `Limit Bot ${botLim.length}`;
+
+    const flMan = Number(d.cuenta.flotante_manual_usd || 0);
+    const flBot = Number(d.cuenta.flotante_bot_usd || 0);
     const flEl = $('open-floating');
-    flEl.textContent = `Flotante manual: ${fmtUsd(fl, true)}`;
-    flEl.className = `live-strip-meta mono ${clsVal(fl)}`;
+    flEl.textContent = `Flotante Manual: ${fmtUsd(flMan, true)} • Bot: ${fmtUsd(flBot, true)}`;
+    flEl.className = `live-strip-meta mono ${clsVal(flMan + flBot)}`;
 
     const body = $('open-positions-body');
-    if (!list.length) {
+    if (!allOpen.length && !botLim.length) {
       body.className = 'open-positions-empty';
-      body.textContent = 'Sin posiciones manuales abiertas en este momento.';
+      body.textContent = 'Sin posiciones abiertas ni órdenes Limit activas en este momento.';
       return;
     }
 
     body.className = 'open-grid';
-    body.innerHTML = list.map((p) => `
+    const cardsOpen = allOpen.map((p) => `
       <div class="open-card">
         <div class="open-card-top">
           <div>
+            <span class="origin-pill ${p.origen === 'BOT' ? 'origin-bot' : 'origin-manual'}">${p.origen || 'MANUAL'}</span>
             <strong>${esc(p.symbol)}</strong>
             <span class="side-pill ${p.side === 'BUY' ? 'side-buy' : 'side-sell'}">${p.side}</span>
             <span class="mono" style="color:var(--text-dim)">${p.volume}</span>
@@ -208,7 +220,28 @@
           SL: ${p.sl || '—'} • TP: ${p.tp || '—'} • ${esc(p.open_local)}
         </div>
       </div>
-    `).join('');
+    `);
+
+    const cardsLim = botLim.map((o) => `
+      <div class="open-card" style="border-color:rgba(245,158,11,0.35)">
+        <div class="open-card-top">
+          <div>
+            <span class="origin-pill origin-bot">BOT LIMIT</span>
+            <strong>${esc(o.symbol)}</strong>
+            <span class="side-pill ${o.type.includes('BUY') ? 'side-buy' : 'side-sell'}">${esc(o.type)}</span>
+          </div>
+          <span class="mono" style="color:var(--amber);font-size:11px;">${o.volume} lotes</span>
+        </div>
+        <div class="mono" style="color:var(--text-dim);font-size:11px;">
+          Entrada: ${o.price_open} • ${esc(o.timeframe)} ${esc(o.estrategia)}
+        </div>
+        <div class="mono" style="color:var(--text-muted);font-size:10px;">
+          SL: ${o.sl || '—'} • TP: ${o.tp || '—'} • ${esc(o.creada_local)}
+        </div>
+      </div>
+    `);
+
+    body.innerHTML = [...cardsOpen, ...cardsLim].join('');
   }
 
   function renderStatList(elId, rows) {
@@ -227,7 +260,7 @@
     renderStatList('stats-rentabilidad', [
       ['Ganancia Compuesta (TWR)', fmtPct(m.gain_twr_pct, true), clsVal(m.gain_twr_pct)],
       ['Ganancia Absoluta', fmtPct(m.gain_abs_pct, true), clsVal(m.gain_abs_pct)],
-      ['PnL Neto Realizado', fmtUsd(m.net_pnl_usd, true), clsVal(m.net_pnl_usd)],
+      ['PnL Neto Manual', fmtUsd(m.net_pnl_usd, true), clsVal(m.net_pnl_usd)],
       ['Ganancia Bruta / Pérdida Bruta', `+${fmtUsd(m.gross_profit_usd)} / -${fmtUsd(m.gross_loss_usd)}`],
       ['Profit Factor', m.profit_factor >= 99 ? '∞' : m.profit_factor.toFixed(2), m.profit_factor >= 1.5 ? 'pos' : ''],
       ['Expectancy (Esperanza/Trade)', fmtUsd(m.expectancy_usd, true), clsVal(m.expectancy_usd)],
@@ -249,7 +282,7 @@
     ]);
 
     renderStatList('stats-precision', [
-      ['Win Rate Global', `${m.win_rate_pct.toFixed(2)}% (${m.wins}/${m.n_trades})`, 'pos'],
+      ['Win Rate Manual', `${m.win_rate_pct.toFixed(2)}% (${m.wins}/${m.n_trades})`, 'pos'],
       ['Longs (BUY)', `${m.longs.n} tr • ${m.longs.wr_pct}% • ${fmtUsd(m.longs.pnl_usd, true)}`, clsVal(m.longs.pnl_usd)],
       ['Shorts (SELL)', `${m.shorts.n} tr • ${m.shorts.wr_pct}% • ${fmtUsd(m.shorts.pnl_usd, true)}`, clsVal(m.shorts.pnl_usd)],
       ['Ganancia Media / Pérdida Media', `+${fmtUsd(m.avg_win_usd)} / -${fmtUsd(m.avg_loss_usd)}`],
@@ -310,7 +343,7 @@
   };
 
   function renderEquityChart(d) {
-    const pts = d.curva_trades || [];
+    const pts = d.curva_total || d.curva_trades || [];
     const labels = pts.map((p) => p.label);
     const mode = state.equityMode;
 
@@ -327,7 +360,10 @@
             borderRadius: 6,
           }],
         },
-        options: CHART_BASE_OPTS,
+        options: {
+          ...CHART_BASE_OPTS,
+          scales: { ...CHART_BASE_OPTS.scales, y: { ...CHART_BASE_OPTS.scales.y, beginAtZero: true } },
+        },
       });
       return;
     }
@@ -354,7 +390,7 @@
   }
 
   function renderDDChart(d) {
-    const pts = d.curva_trades || [];
+    const pts = d.curva_total || d.curva_trades || [];
     const isPct = state.ddMode === 'pct';
     makeChart('chart-dd', {
       type: 'line',
@@ -379,21 +415,33 @@
     renderEquityChart(d);
     renderDDChart(d);
 
-    // Daily bar chart
+    // Daily comparative bar chart (Manual vs Bot)
     const dias = d.dias || [];
     makeChart('chart-daily', {
       type: 'bar',
       data: {
         labels: dias.map((x) => x.fecha),
-        datasets: [{
-          label: 'PnL Diario ($)',
-          data: dias.map((x) => x.pnl_usd),
-          backgroundColor: dias.map((x) => (x.pnl_usd >= 0 ? 'rgba(16,185,129,0.78)' : 'rgba(244,63,94,0.78)')),
-          borderRadius: 6,
-        }],
+        datasets: [
+          {
+            label: 'Manual ($)',
+            data: dias.map((x) => x.pnl_manual_usd ?? x.pnl_usd),
+            backgroundColor: dias.map((x) => ((x.pnl_manual_usd ?? x.pnl_usd) >= 0 ? 'rgba(16,185,129,0.8)' : 'rgba(244,63,94,0.8)')),
+            borderRadius: 6,
+          },
+          {
+            label: 'Bot SUNDAY 4.0 ($)',
+            data: dias.map((x) => x.pnl_bot_usd ?? 0),
+            backgroundColor: dias.map((x) => ((x.pnl_bot_usd ?? 0) >= 0 ? 'rgba(56,189,248,0.85)' : 'rgba(245,158,11,0.85)')),
+            borderRadius: 6,
+          },
+        ],
       },
       options: {
         ...CHART_BASE_OPTS,
+        plugins: {
+          ...CHART_BASE_OPTS.plugins,
+          legend: { display: true, labels: { color: '#cbd5e1', font: { size: 11 } } },
+        },
         scales: {
           ...CHART_BASE_OPTS.scales,
           y: { ...CHART_BASE_OPTS.scales.y, beginAtZero: true },
@@ -401,7 +449,7 @@
       },
     });
 
-    // Symbols chart
+    // Symbols chart (Manual)
     const syms = d.por_activo || [];
     makeChart('chart-symbols', {
       type: 'bar',
@@ -430,7 +478,10 @@
           borderRadius: 6,
         }],
       },
-      options: CHART_BASE_OPTS,
+      options: {
+        ...CHART_BASE_OPTS,
+        scales: { ...CHART_BASE_OPTS.scales, y: { ...CHART_BASE_OPTS.scales.y, beginAtZero: true } },
+      },
     });
 
     // Duration scatter
@@ -475,7 +526,7 @@
 
     const dayMap = new Map((d.dias || []).map((x) => [x.fecha, x]));
     const firstDay = new Date(y, m, 1);
-    const startOffset = (firstDay.getDay() + 6) % 7; // Lunes = 0
+    const startOffset = (firstDay.getDay() + 6) % 7;
     const daysInMonth = new Date(y, m + 1, 0).getDate();
 
     let html = '';
@@ -488,11 +539,21 @@
       } else {
         const cls = info.pnl_usd >= 0 ? 'day-pos' : 'day-neg';
         const sel = state.selectedDate === iso ? 'selected' : '';
+        const pMan = info.pnl_manual_usd ?? info.pnl_usd;
+        const pBot = info.pnl_bot_usd ?? 0;
+        const nMan = info.n_trades_manual ?? info.n_trades;
+        const nBot = info.n_trades_bot ?? 0;
         html += `
           <div class="cal-cell has-trades ${cls} ${sel}" data-date="${iso}">
-            <span class="cal-day-num">${day}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="cal-day-num">${day}</span>
+              <span class="cal-meta mono">${fmtPct(info.roi_pct, true)}</span>
+            </div>
             <span class="cal-pnl ${clsVal(info.pnl_usd)}">${fmtUsd(info.pnl_usd, true)}</span>
-            <span class="cal-meta mono">${info.n_trades}tr • ${fmtPct(info.roi_pct, true)}</span>
+            <div class="cal-split">
+              <div class="cal-split-row"><span style="color:var(--text-muted)">M(${nMan})</span><span class="${clsVal(pMan)}">${fmtUsd(pMan, true)}</span></div>
+              <div class="cal-split-row"><span style="color:var(--text-muted)">B(${nBot})</span><span class="${pBot === 0 ? 'cyan' : clsVal(pBot)}">${fmtUsd(pBot, true)}</span></div>
+            </div>
           </div>`;
       }
     }
@@ -513,29 +574,39 @@
     if (!dayObj) {
       $('dossier-title').textContent = 'Expediente Diario';
       $('dossier-kpis').innerHTML = '';
-      $('dossier-trades-body').innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted)">Sin operaciones en la fecha seleccionada.</td></tr>';
+      $('dossier-trades-body').innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted)">Sin operaciones en la fecha seleccionada.</td></tr>';
       return;
     }
 
+    const pMan = dayObj.pnl_manual_usd ?? dayObj.pnl_usd;
+    const pBot = dayObj.pnl_bot_usd ?? 0;
+    const nMan = dayObj.n_trades_manual ?? dayObj.n_trades;
+    const nBot = dayObj.n_trades_bot ?? 0;
+
     $('dossier-title').textContent = `Expediente del Día • ${dayObj.fecha}`;
-    $('dossier-sub').textContent = `Balance ${fmtUsd(dayObj.balance_inicio_usd)} → ${fmtUsd(dayObj.balance_fin_usd)} • Parciales: ${dayObj.parciales_n} • Trailing FORMA_B: ${dayObj.trailing_n}`;
+    $('dossier-sub').textContent =
+      `Balance ${fmtUsd(dayObj.balance_inicio_usd)} → ${fmtUsd(dayObj.balance_fin_usd)} • Parciales Man: ${dayObj.parciales_n} • Trailing FORMA_B: ${dayObj.trailing_n}`;
     $('dossier-hash').textContent = `HASH DIA: ${dayObj.hash_dia}`;
 
     $('dossier-kpis').innerHTML = `
-      <div class="mini-kpi"><span>PnL Neto</span><strong class="${clsVal(dayObj.pnl_usd)}">${fmtUsd(dayObj.pnl_usd, true)}</strong></div>
+      <div class="mini-kpi"><span>Total Día</span><strong class="${clsVal(dayObj.pnl_usd)}">${fmtUsd(dayObj.pnl_usd, true)}</strong></div>
+      <div class="mini-kpi"><span>Manual (${nMan} tr)</span><strong class="${clsVal(pMan)}">${fmtUsd(pMan, true)}</strong></div>
+      <div class="mini-kpi"><span>Bot (${nBot} tr)</span><strong class="${pBot === 0 ? 'cyan' : clsVal(pBot)}">${fmtUsd(pBot, true)}</strong></div>
       <div class="mini-kpi"><span>ROI Día</span><strong class="${clsVal(dayObj.roi_pct)}">${fmtPct(dayObj.roi_pct, true)}</strong></div>
-      <div class="mini-kpi"><span>Trades (W/L)</span><strong>${dayObj.n_trades} (${dayObj.wins}/${dayObj.losses})</strong></div>
-      <div class="mini-kpi"><span>Win Rate</span><strong>${dayObj.win_rate_pct.toFixed(1)}%</strong></div>
-      <div class="mini-kpi"><span>Profit Factor</span><strong>${dayObj.profit_factor >= 99 ? '∞' : dayObj.profit_factor.toFixed(2)}</strong></div>
+      <div class="mini-kpi"><span>Win Rate</span><strong>${dayObj.win_rate_pct.toFixed(1)}% (${dayObj.wins}/${dayObj.losses})</strong></div>
       <div class="mini-kpi"><span>Max DD Día</span><strong class="${dayObj.max_dd_usd > 0 ? 'neg' : ''}">-${fmtUsd(dayObj.max_dd_usd)}</strong></div>
     `;
 
     $('day-note-input').value = dayObj.nota || '';
     $('day-note-tag').value = dayObj.etiqueta_nota || '';
 
-    const dayTrades = (d.trades || []).filter((t) => t.fecha_cierre === fecha);
-    $('dossier-trades-body').innerHTML = dayTrades.map((t) => `
+    const manDay = (d.trades || []).filter((t) => t.fecha_cierre === fecha);
+    const botDay = ((d.bot && d.bot.trades) || []).filter((t) => t.fecha_cierre === fecha);
+    const allDay = [...manDay, ...botDay].sort((a, b) => b.t_close - a.t_close);
+
+    $('dossier-trades-body').innerHTML = allDay.map((t) => `
       <tr>
+        <td><span class="origin-pill ${t.origen === 'BOT' ? 'origin-bot' : 'origin-manual'}">${t.origen || 'MANUAL'}</span></td>
         <td class="mono">#${t.seq_id}</td>
         <td class="mono">${t.close_local.slice(11)}</td>
         <td><strong>${esc(t.symbol)}</strong></td>
@@ -543,7 +614,7 @@
         <td class="mono">${t.vol_in}</td>
         <td class="mono">${t.price_in} → ${t.price_out}</td>
         <td class="mono">${t.dur_min}m</td>
-        <td>${renderTags(t)}</td>
+        <td>${t.origen === 'BOT' ? `<span class="tag-pill tag-ts">${esc(t.timeframe)} ${esc(t.estrategia)}</span>` : renderTags(t)}</td>
         <td class="num ${clsVal(t.net_pnl)}"><strong>${fmtUsd(t.net_pnl, true)}</strong></td>
       </tr>
     `).join('');
@@ -552,20 +623,24 @@
   function renderDaysTable(d) {
     const dias = [...(d.dias || [])].reverse();
     $('days-count-tag').textContent = `${dias.length} días`;
-    $('days-table-body').innerHTML = dias.map((x) => `
-      <tr class="clickable-row" data-date="${x.fecha}">
-        <td class="mono"><strong>${x.fecha}</strong></td>
-        <td class="num">${fmtUsd(x.balance_inicio_usd)}</td>
-        <td class="num">${fmtUsd(x.balance_fin_usd)}</td>
-        <td class="num">${x.n_trades}</td>
-        <td class="num">${x.wins} / ${x.losses}</td>
-        <td class="num">${x.win_rate_pct.toFixed(1)}%</td>
-        <td class="num">${x.profit_factor >= 99 ? '∞' : x.profit_factor.toFixed(2)}</td>
-        <td class="num neg">-${fmtUsd(x.max_dd_usd)}</td>
-        <td class="num ${clsVal(x.roi_pct)}">${fmtPct(x.roi_pct, true)}</td>
-        <td class="num ${clsVal(x.pnl_usd)}"><strong>${fmtUsd(x.pnl_usd, true)}</strong></td>
-      </tr>
-    `).join('');
+    $('days-table-body').innerHTML = dias.map((x) => {
+      const pMan = x.pnl_manual_usd ?? x.pnl_usd;
+      const pBot = x.pnl_bot_usd ?? 0;
+      const nMan = x.n_trades_manual ?? x.n_trades;
+      const nBot = x.n_trades_bot ?? 0;
+      return `
+        <tr class="clickable-row" data-date="${x.fecha}">
+          <td class="mono"><strong>${x.fecha}</strong></td>
+          <td class="num">${fmtUsd(x.balance_inicio_usd)}</td>
+          <td class="num">${fmtUsd(x.balance_fin_usd)}</td>
+          <td class="num ${clsVal(pMan)}"><strong>${fmtUsd(pMan, true)}</strong> <span style="color:var(--text-muted)">(${nMan})</span></td>
+          <td class="num ${pBot === 0 ? 'cyan' : clsVal(pBot)}"><strong>${fmtUsd(pBot, true)}</strong> <span style="color:var(--text-muted)">(${nBot})</span></td>
+          <td class="num ${clsVal(x.pnl_usd)}"><strong>${fmtUsd(x.pnl_usd, true)}</strong></td>
+          <td class="num ${clsVal(x.roi_pct)}">${fmtPct(x.roi_pct, true)}</td>
+          <td class="num">${x.win_rate_pct.toFixed(1)}%</td>
+          <td class="num neg">-${fmtUsd(x.max_dd_usd)}</td>
+        </tr>`;
+    }).join('');
 
     $('days-table-body').querySelectorAll('tr').forEach((tr) => {
       tr.addEventListener('click', () => {
@@ -578,6 +653,208 @@
         $('day-dossier').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
+  }
+
+  function renderBotCalendar(d) {
+    const y = state.botCalYear;
+    const m = state.botCalMonth;
+    $('bot-cal-month-label').textContent = `${MONTHS_ES[m]} ${y}`;
+
+    const botDias = (d.bot && d.bot.dias) ? d.bot.dias : [];
+    const dayMap = new Map(botDias.map((x) => [x.fecha, x]));
+    const firstDay = new Date(y, m, 1);
+    const startOffset = (firstDay.getDay() + 6) % 7;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+    let html = '';
+    for (let i = 0; i < startOffset; i++) html += `<div class="cal-cell empty"></div>`;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const info = dayMap.get(iso);
+      if (!info) {
+        html += `<div class="cal-cell"><span class="cal-day-num">${day}</span></div>`;
+      } else {
+        const cls = info.pnl_usd >= 0 ? 'day-pos' : 'day-neg';
+        html += `
+          <div class="cal-cell has-trades ${cls}">
+            <span class="cal-day-num">${day}</span>
+            <span class="cal-pnl ${clsVal(info.pnl_usd)}">${fmtUsd(info.pnl_usd, true)}</span>
+            <span class="cal-meta mono">${info.n_trades}tr • ${fmtPct(info.roi_pct, true)}</span>
+          </div>`;
+      }
+    }
+    $('bot-cal-grid').innerHTML = html;
+  }
+
+  function renderBotSection(d) {
+    const bot = d.bot || {};
+    const mb = bot.metricas || { n_trades: 0, wins: 0, losses: 0, be: 0, win_rate_pct: 0, net_pnl_usd: 0, gross_profit_usd: 0, gross_loss_usd: 0, profit_factor: 0, payoff_ratio: 0, avg_win_usd: 0, avg_loss_usd: 0, expectancy_usd: 0, gain_twr_pct: 0, max_dd_usd: 0, max_dd_pct: 0, sharpe_trade: 0, sortino_trade: 0, friccion_total_usd: 0, total_lots: 0, avg_dur_min: 0, longs: { n: 0, wr_pct: 0, pnl_usd: 0 }, shorts: { n: 0, wr_pct: 0, pnl_usd: 0 }, racha_actual: { tipo: 'NEUTRO', n: 0 } };
+    const est = bot.estado || {};
+    const c = d.cuenta;
+    const lims = bot.ordenes_pendientes || [];
+    const openB = bot.posiciones_abiertas || [];
+    const tradesB = bot.trades || [];
+
+    const netEl = $('bot-kpi-net');
+    netEl.textContent = fmtUsd(mb.net_pnl_usd, true);
+    netEl.className = `kpi-value mono ${clsVal(mb.net_pnl_usd)}`;
+    $('bot-kpi-exp').textContent = `Exp ${fmtUsd(mb.expectancy_usd, true)}`;
+    $('bot-kpi-gross').textContent = `Bruto +${fmtUsd(mb.gross_profit_usd)} / -${fmtUsd(mb.gross_loss_usd)}`;
+
+    const twrEl = $('bot-kpi-twr');
+    twrEl.textContent = fmtPct(mb.gain_twr_pct, true);
+    twrEl.className = `kpi-value mono ${clsVal(mb.gain_twr_pct)}`;
+    $('bot-kpi-hoy').textContent = `Hoy ${fmtUsd(c.pnl_hoy_bot_usd, true)}`;
+    $('bot-kpi-mes').textContent = `Mes ${fmtUsd(c.pnl_mes_bot_usd, true)} • 7d ${fmtUsd(c.pnl_7d_bot_usd, true)}`;
+
+    $('bot-kpi-pf').textContent = mb.n_trades ? (mb.profit_factor >= 99 ? '∞' : mb.profit_factor.toFixed(2)) : '—';
+    $('bot-kpi-payoff').textContent = `Payoff ${mb.n_trades ? (mb.payoff_ratio >= 99 ? '∞' : mb.payoff_ratio.toFixed(2) + 'x') : '—'}`;
+    $('bot-kpi-avg').textContent = `AvgW ${fmtUsd(mb.avg_win_usd)} • AvgL -${fmtUsd(mb.avg_loss_usd)}`;
+
+    $('bot-kpi-wr').textContent = mb.n_trades ? `${mb.win_rate_pct.toFixed(2)}%` : '—';
+    const rb = mb.racha_actual || { tipo: 'NEUTRO', n: 0 };
+    $('bot-kpi-streak').textContent = rb.n > 0 ? `Racha ${rb.tipo === 'WIN' ? '+' : '-'}${rb.n}` : 'En espera';
+    $('bot-kpi-wl').textContent = `${mb.n_trades} trades (${mb.wins}W / ${mb.losses}L)`;
+
+    $('bot-kpi-limit-tag').textContent = `${lims.length} Limit`;
+    $('bot-kpi-live').textContent = `${openB.length} abiertas`;
+    $('bot-kpi-flot').textContent = `Flotante Bot: ${fmtUsd(c.flotante_bot_usd, true)}`;
+
+    $('bot-kpi-umb').textContent = `Umb ${est.umbral_actual ?? '0.55'}`;
+    $('bot-kpi-senales').textContent = `${est.senales_auditadas_total ?? 0} señales`;
+    $('bot-kpi-tope').textContent = `Tope SL: ${est.tope_microcapital_usd ? fmtUsd(est.tope_microcapital_usd) : 'CRO'} • ${est.miembros_activos_n ?? 0} módulos`;
+
+    $('bot-status-pill').textContent = est.activo ? `Bot Activo (${(est.actualizado_local || '').slice(11, 16)})` : 'Sin telemetría';
+
+    // Calendario y gráfico del Bot
+    renderBotCalendar(d);
+
+    const diasBot = bot.dias || [];
+    const labelsBot = diasBot.length ? diasBot.map((x) => x.fecha) : (d.dias || []).map((x) => x.fecha);
+    const dataBot = diasBot.length ? diasBot.map((x) => x.pnl_usd) : (d.dias || []).map((x) => x.pnl_bot_usd ?? 0);
+    makeChart('chart-bot-daily', {
+      type: 'bar',
+      data: {
+        labels: labelsBot,
+        datasets: [{
+          label: 'PnL Diario Bot ($)',
+          data: dataBot,
+          backgroundColor: dataBot.map((v) => (v >= 0 ? 'rgba(56,189,248,0.82)' : 'rgba(245,158,11,0.82)')),
+          borderRadius: 6,
+        }],
+      },
+      options: {
+        ...CHART_BASE_OPTS,
+        scales: { ...CHART_BASE_OPTS.scales, y: { ...CHART_BASE_OPTS.scales.y, beginAtZero: true } },
+      },
+    });
+
+    // Órdenes Limit + Posiciones Abiertas del Bot
+    const rowsLive = [
+      ...openB.map((p) => `
+        <tr>
+          <td class="mono">${esc(p.trade_id)}</td>
+          <td><span class="side-pill ${p.side === 'BUY' ? 'side-buy' : 'side-sell'}">VIVA ${p.side}</span></td>
+          <td><strong>${esc(p.symbol)}</strong></td>
+          <td class="mono">${esc(p.timeframe)} • ${esc(p.estrategia)}</td>
+          <td class="num">${p.volume}</td>
+          <td class="num">${p.price_open}</td>
+          <td class="num">${p.sl || '—'}</td>
+          <td class="num">${p.tp || '—'}</td>
+          <td class="mono ${clsVal(p.profit_usd)}"><strong>${fmtUsd(p.profit_usd, true)}</strong></td>
+        </tr>`),
+      ...lims.map((o) => `
+        <tr>
+          <td class="mono">${esc(o.order_id)}</td>
+          <td><span class="tag-pill" style="background:var(--amber-soft);color:var(--amber)">${esc(o.type)}</span></td>
+          <td><strong>${esc(o.symbol)}</strong></td>
+          <td class="mono">${esc(o.timeframe)} • ${esc(o.estrategia)}</td>
+          <td class="num">${o.volume}</td>
+          <td class="num">${o.price_open}</td>
+          <td class="num">${o.sl || '—'}</td>
+          <td class="num">${o.tp || '—'}</td>
+          <td class="mono">${esc(o.creada_local.slice(5, 16))}</td>
+        </tr>`),
+    ];
+    $('bot-limits-body').innerHTML = rowsLive.length
+      ? rowsLive.join('')
+      : '<tr><td colspan="9" style="text-align:center;color:var(--text-muted)">Sin órdenes Limit ni posiciones abiertas del bot actualmente.</td></tr>';
+
+    // Últimas señales auditadas
+    const sigs = est.ultimas_senales || [];
+    $('bot-signals-body').innerHTML = sigs.length
+      ? sigs.map((s) => `
+        <tr>
+          <td class="mono">${esc(s.fecha_local.slice(11))}</td>
+          <td><strong>${esc(s.activo)}</strong></td>
+          <td class="mono">${esc(s.tf)}</td>
+          <td class="mono">${esc(s.estrategia)}</td>
+          <td><span class="side-pill ${s.lado === 'BUY' ? 'side-buy' : 'side-sell'}">${esc(s.lado)}</span></td>
+          <td class="num">${s.prob_ml > 0 ? (s.prob_ml * 100).toFixed(1) + '%' : '—'}</td>
+          <td><span class="tag-pill" title="${esc(s.motivo)}">${esc(s.decision)}</span></td>
+        </tr>`).join('')
+      : '<tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Sin señales auditadas recientes.</td></tr>';
+
+    // Métricas técnicas del Bot
+    renderStatList('stats-bot-detail', [
+      ['PnL Neto Bot', fmtUsd(mb.net_pnl_usd, true), clsVal(mb.net_pnl_usd)],
+      ['Ganancia / Pérdida Bruta', `+${fmtUsd(mb.gross_profit_usd)} / -${fmtUsd(mb.gross_loss_usd)}`],
+      ['Profit Factor / Payoff', mb.n_trades ? `${mb.profit_factor >= 99 ? '∞' : mb.profit_factor.toFixed(2)} / ${mb.payoff_ratio >= 99 ? '∞' : mb.payoff_ratio.toFixed(2) + 'x'}` : 'Sin cierres aún'],
+      ['Drawdown Máx. Bot', `-${fmtUsd(mb.max_dd_usd)} (-${mb.max_dd_pct.toFixed(2)}%)`],
+      ['Longs / Shorts Bot', `${mb.longs.n} (${fmtUsd(mb.longs.pnl_usd, true)}) / ${mb.shorts.n} (${fmtUsd(mb.shorts.pnl_usd, true)})`],
+      ['Volumen / Duración Media', `${mb.total_lots.toFixed(3)} lotes • ${mb.avg_dur_min} min`],
+      ['Fricción Bot (Swaps+Com.)', fmtUsd(mb.friccion_total_usd, true)],
+      ['Presupuesto Diario CRO (20%)', `${fmtUsd(est.presupuesto_disponible_usd)} / ${fmtUsd(est.presupuesto_diario_usd)}`, 'cyan'],
+      ['Trinquete ML / Racha Pérd.', `Umbral ${est.umbral_actual ?? '0.55'} • Racha ${est.racha_perdidas_actual ?? 0}`],
+    ]);
+
+    // Estrategias y Activos del Bot
+    const strats = bot.por_estrategia || [];
+    $('bot-strat-body').innerHTML = strats.length
+      ? strats.map((s) => `
+        <tr>
+          <td><strong>${esc(s.estrategia)}</strong></td>
+          <td class="num">${s.n_trades}</td>
+          <td class="num">${s.wins}/${s.losses}</td>
+          <td class="num">${s.wr_pct.toFixed(1)}%</td>
+          <td class="num">${s.profit_factor >= 99 ? '∞' : s.profit_factor.toFixed(2)}</td>
+          <td class="num ${clsVal(s.expectancy_usd)}">${fmtUsd(s.expectancy_usd, true)}</td>
+          <td class="num ${clsVal(s.net_pnl_usd)}"><strong>${fmtUsd(s.net_pnl_usd, true)}</strong></td>
+        </tr>`).join('')
+      : '<tr><td colspan="7" style="text-align:center;color:var(--text-muted)">El bot aún no registra cierres en este ciclo.</td></tr>';
+
+    const symsB = bot.por_activo || [];
+    $('bot-sym-body').innerHTML = symsB.length
+      ? symsB.map((s) => `
+        <tr>
+          <td><strong>${esc(s.symbol)}</strong></td>
+          <td class="num">${s.n_trades}</td>
+          <td class="num">${s.wins}/${s.losses}</td>
+          <td class="num">${s.wr_pct.toFixed(1)}%</td>
+          <td class="num">${s.profit_factor >= 99 ? '∞' : s.profit_factor.toFixed(2)}</td>
+          <td class="num ${clsVal(s.net_pnl_usd)}"><strong>${fmtUsd(s.net_pnl_usd, true)}</strong></td>
+        </tr>`).join('')
+      : '<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">El bot aún no registra cierres en este ciclo.</td></tr>';
+
+    // Bitácora cerrada del Bot
+    $('bot-trades-count-tag').textContent = `${tradesB.length} trades`;
+    $('bot-ledger-body').innerHTML = tradesB.length
+      ? tradesB.map((t) => `
+        <tr>
+          <td class="mono">#${t.seq_id}</td>
+          <td class="mono" style="color:var(--text-dim)">${esc(t.trade_id)}</td>
+          <td class="mono">${t.open_local.slice(5, 16)} → ${t.close_local.slice(11, 16)}</td>
+          <td><strong>${esc(t.symbol)}</strong></td>
+          <td class="mono">${esc(t.timeframe)} • ${esc(t.estrategia)}</td>
+          <td><span class="side-pill ${t.side === 'BUY' ? 'side-buy' : 'side-sell'}">${t.side}</span></td>
+          <td class="num">${t.vol_in}</td>
+          <td class="num">${t.price_in}</td>
+          <td class="num">${t.price_out}</td>
+          <td class="num">${t.dur_min}m</td>
+          <td><span class="tag-pill">${esc(t.etiqueta_cierre)}</span></td>
+          <td class="num ${clsVal(t.net_pnl)}"><strong>${fmtUsd(t.net_pnl, true)}</strong></td>
+        </tr>`).join('')
+      : '<tr><td colspan="12" style="text-align:center;color:var(--text-muted)">Aún no hay operaciones cerradas del bot desde el inicio del ciclo (27 Dic 21:25). En cuanto el bot cierre una operación, aparecerá aquí y en el calendario automáticamente.</td></tr>';
   }
 
   function renderAnalysisTables(d) {
@@ -745,17 +1022,17 @@
   function renderAudit(d) {
     const a = d.auditoria;
     const c = d.cuenta;
-    const m = d.metricas;
+    const mt = d.metricas_total || d.metricas;
 
     $('audit-badge').textContent = a.cuadre_verificado ? 'CUADRE EXACTO ($0.00)' : `DIF ${fmtUsd(a.diferencia_usd, true)}`;
     $('audit-badge').className = `badge ${a.cuadre_verificado ? 'badge-verified' : 'badge-warn'}`;
 
     renderStatList('audit-reconciliation', [
       ['Capital Inicial del Ciclo', fmtUsd(c.capital_inicial_ciclo_usd)],
-      ['Depósitos / Retiros Post-Ancla', `+${fmtUsd(m.depositos_post_usd)} / -${fmtUsd(m.retiros_post_usd)}`],
-      ['PnL Neto Manual Reconstruido', fmtUsd(m.net_pnl_usd, true), clsVal(m.net_pnl_usd)],
-      ['Trades de Bots Excluidos', `${a.n_trades_bot_excluidos} (${fmtUsd(a.pnl_bot_excluido_usd, true)})`],
-      ['Balance Reconstruido', fmtUsd(a.balance_reconstruido_usd)],
+      ['Depósitos / Retiros Post-Ancla', `+${fmtUsd(mt.depositos_post_usd)} / -${fmtUsd(mt.retiros_post_usd)}`],
+      ['PnL Neto Manual', `${fmtUsd(a.pnl_manual_usd, true)} (${a.n_trades_manual} tr)`, clsVal(a.pnl_manual_usd)],
+      ['PnL Neto Bot SUNDAY 4.0', `${fmtUsd(a.pnl_bot_usd, true)} (${a.n_trades_bot} tr)`, a.pnl_bot_usd === 0 ? 'cyan' : clsVal(a.pnl_bot_usd)],
+      ['Balance Reconstruido (Man + Bot)', fmtUsd(a.balance_reconstruido_usd)],
       ['Balance Real MT5', fmtUsd(a.balance_mt5_usd), 'pos'],
       ['Diferencia de Conciliación', fmtUsd(a.diferencia_usd, true), a.cuadre_verificado ? 'pos' : 'neg'],
       ['Privacidad Modo Anónimo', c.modo_anonimo ? 'ACTIVO (Login/Nombre ocultos)' : 'DESACTIVADO', 'cyan'],
@@ -811,21 +1088,21 @@
   function exportCSV() {
     if (!state.data) return;
     const rows = getFilteredTrades(state.data);
-    const header = ['Seq', 'ID', 'Apertura', 'Cierre', 'Activo', 'Lado', 'Vol', 'Entrada', 'Salida', 'DurMin', 'Bruto', 'Swap', 'Comision', 'PnLNeto', 'CierreTipo', 'BalanceDespues'];
+    const header = ['Seq', 'Origen', 'ID', 'Apertura', 'Cierre', 'Activo', 'Lado', 'Vol', 'Entrada', 'Salida', 'DurMin', 'Bruto', 'Swap', 'Comision', 'PnLNeto', 'CierreTipo', 'BalanceDespues'];
     const lines = [header.join(',')];
     rows.forEach((t) => {
       lines.push([
-        t.seq_id, t.trade_id, `"${t.open_local}"`, `"${t.close_local}"`, `"${t.symbol}"`,
+        t.seq_id, t.origen || 'MANUAL', t.trade_id, `"${t.open_local}"`, `"${t.close_local}"`, `"${t.symbol}"`,
         t.side, t.vol_in, t.price_in, t.price_out, t.dur_min, t.gross_profit, t.swap,
         t.commission, t.net_pnl, t.etiqueta_cierre, t.balance_despues_usd
       ].join(','));
     });
-    downloadFile(`libro_manual_sunday4_${new Date().toISOString().slice(0, 10)}.csv`, lines.join('\n'), 'text/csv');
+    downloadFile(`libro_cuenta_sunday4_${new Date().toISOString().slice(0, 10)}.csv`, lines.join('\n'), 'text/csv');
   }
 
   function exportJSON() {
     if (!state.data) return;
-    downloadFile(`libro_manual_snapshot_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state.data, null, 2), 'application/json');
+    downloadFile(`libro_cuenta_snapshot_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state.data, null, 2), 'application/json');
   }
 
   function downloadFile(name, content, mime) {
@@ -877,6 +1154,17 @@
       if (state.data) renderCalendar(state.data);
     });
 
+    $('bot-cal-prev').addEventListener('click', () => {
+      state.botCalMonth -= 1;
+      if (state.botCalMonth < 0) { state.botCalMonth = 11; state.botCalYear -= 1; }
+      if (state.data) renderBotCalendar(state.data);
+    });
+    $('bot-cal-next').addEventListener('click', () => {
+      state.botCalMonth += 1;
+      if (state.botCalMonth > 11) { state.botCalMonth = 0; state.botCalYear += 1; }
+      if (state.data) renderBotCalendar(state.data);
+    });
+
     ['f-symbol', 'f-side', 'f-result', 'f-date'].forEach((id) => {
       $(id).addEventListener('input', () => state.data && renderLedger(state.data));
       $(id).addEventListener('change', () => state.data && renderLedger(state.data));
@@ -891,7 +1179,6 @@
       saveNote(`DIA:${state.selectedDate}`, 'DIA', $('day-note-input').value, $('day-note-tag').value);
     });
 
-    // Auto-refresco cada 15s si estamos en modo local en vivo
     setInterval(() => {
       if (state.isLocalApi && !document.hidden) loadSnapshot(false);
     }, 15000);

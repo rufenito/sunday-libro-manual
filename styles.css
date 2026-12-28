@@ -236,8 +236,21 @@ html, body {
 .live-strip-title { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .pill-count {
   padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
-  background: var(--cyan-soft); color: var(--cyan);
+  background: var(--emerald-soft); color: var(--emerald);
 }
+.pill-bot { background: var(--cyan-soft); color: var(--cyan); }
+.pill-limit { background: var(--amber-soft); color: var(--amber); }
+.origin-pill {
+  display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 10px; font-weight: 700;
+}
+.origin-manual { background: var(--emerald-soft); color: var(--emerald); }
+.origin-bot { background: var(--cyan-soft); color: var(--cyan); }
+.cal-split {
+  display: flex; flex-direction: column; gap: 1px; margin-top: 2px;
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px; line-height: 1.25;
+}
+.cal-split-row { display: flex; justify-content: space-between; gap: 4px; }
+.cal-cell { min-height: 82px; }
 .live-strip-meta { font-size: 12px; color: var(--text-dim); }
 .open-positions-empty { color: var(--text-muted); font-size: 12px; margin-top: 6px; }
 .open-grid {
