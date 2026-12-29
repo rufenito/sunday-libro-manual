@@ -14,6 +14,8 @@
     selectedDate: null,
     expandedTrades: new Set(),
     charts: {},
+    pulitzerOpen: false,
+    croCollapsed: false,
   };
 
   const MONTHS_ES = [
@@ -89,6 +91,8 @@
     renderHeader(d);
     renderKPIs(d);
     renderOpenPositions(d);
+    renderPulitzerSuite(d);
+    renderCroCopilot(d);
     renderStats(d);
     renderCharts(d);
     renderCalendar(d);
@@ -104,7 +108,11 @@
   function renderHeader(d) {
     const c = d.cuenta;
     const a = d.auditoria;
-    $('account-alias').textContent = c.alias || 'SUNDAY 4.0 • Cuenta Real';
+    const suite = d.suite || {};
+    $('account-alias').textContent = c.alias || 'AQUARIUS PROFX • Cuenta Real';
+    if ($('badge-edition')) {
+      $('badge-edition').textContent = suite.edicion || 'PROFX';
+    }
     $('account-sub').textContent =
       `${c.etiqueta_broker} • Ancla ciclo: ${c.ancla_local.slice(0, 16).replace('T', ' ')} (-04:00) • Capital inicial: ${fmtUsd(c.capital_inicial_ciclo_usd)}`;
 
@@ -1107,6 +1115,304 @@
     downloadFile(`libro_cuenta_snapshot_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state.data, null, 2), 'application/json');
   }
 
+  function fmtCountdownMin(minVal) {
+    const m = Number(minVal || 0);
+    if (m <= 0) return 'EN CURSO';
+    if (m < 60) return `en ${m}m`;
+    const h = Math.floor(m / 60);
+    const remM = m % 60;
+    if (h < 24) return remM > 0 ? `en ${h}h ${remM}m` : `en ${h}h`;
+    const d = Math.floor(h / 24);
+    const remH = h % 24;
+    return remH > 0 ? `en ${d}d ${remH}h` : `en ${d}d`;
+  }
+
+  function semClass(nivel) {
+    const u = String(nivel || 'VERDE').toUpperCase();
+    if (u === 'ROJO') return 'sem-rojo';
+    if (u === 'AMBAR') return 'sem-ambar';
+    return 'sem-verde';
+  }
+
+  function renderPulitzerSuite(d) {
+    const pul = (d.suite && d.suite.pulitzer) || null;
+    if (!pul) return;
+
+    const sem = String(pul.semaforo || 'VERDE').toUpperCase();
+    const sCls = semClass(sem);
+    const topDot = $('pulitzer-top-dot');
+    const topTag = $('pulitzer-top-tag');
+    if (topDot) topDot.className = `sem-dot ${sCls}`;
+    if (topTag) {
+      const cnt = pul.contadores || {};
+      const extra = cnt.altos_2h > 0 ? `${cnt.altos_2h} ALTO` : (cnt.flashes_recientes_6h > 0 ? `${cnt.flashes_recientes_6h} FLASH` : sem);
+      topTag.textContent = extra;
+    }
+
+    const dDot = $('drawer-sem-dot');
+    const dBadge = $('drawer-sem-badge');
+    const dBanner = $('drawer-sem-banner');
+    if (dDot) dDot.className = `sem-dot ${sCls}`;
+    if (dBadge) {
+      dBadge.textContent = sem;
+      dBadge.className = `badge ${sem === 'ROJO' ? 'badge-warn' : (sem === 'AMBAR' ? 'badge-real' : 'badge-verified')}`;
+    }
+    if (dBanner) {
+      dBanner.textContent = pul.motivo_semaforo || 'Sin alertas macro.';
+      dBanner.className = `drawer-banner ${sCls}`;
+    }
+    if ($('drawer-updated')) {
+      $('drawer-updated').textContent = `Actualizado: ${pul.actualizado_local || '--'}`;
+    }
+
+    // Impacto por activo
+    const impList = $('drawer-impact-list');
+    if (impList) {
+      const items = pul.impacto_activos || [];
+      impList.innerHTML = items.map((it) => {
+        const scCls = it.score > 0.2 ? 'pos' : (it.score < -0.2 ? 'neg' : 'neu');
+        return `
+          <div class="impact-item">
+            <div class="impact-top">
+              <strong class="mono">${esc(it.activo)}</strong>
+              <span class="micro-tag mono ${scCls}">${esc(it.sesgo_macro)}${it.score ? ` (${it.score > 0 ? '+' : ''}${it.score.toFixed(2)})` : ''}</span>
+            </div>
+            <div class="news-summary">${esc(it.lectura)}</div>
+          </div>
+        `;
+      }).join('') || '<div class="news-summary">Sin activos en foco todavía.</div>';
+    }
+
+    // Flashes y noticias
+    const newsList = $('drawer-news-list');
+    const noticias = pul.noticias || [];
+    if ($('drawer-flashes-count')) {
+      $('drawer-flashes-count').textContent = `${(pul.contadores || {}).flashes_total || 0} flashes`;
+    }
+    if (newsList) {
+      newsList.innerHTML = noticias.map((n) => {
+        const isFlash = String(n.urgencia).toUpperCase() === 'FLASH';
+        const sc = Number(n.score_sentimiento || 0);
+        const scCls = sc > 0 ? 'pos' : (sc < 0 ? 'neg' : 'neu');
+        const edad = (n.edad_min !== null && n.edad_min !== undefined)
+          ? (n.edad_min < 60 ? `hace ${n.edad_min}m` : `hace ${Math.floor(n.edad_min / 60)}h`)
+          : n.fecha_local;
+        const chips = Object.entries(n.activos_afectados || {}).map(([sym, val]) => {
+          const c = Number(val) > 0 ? 'pos' : (Number(val) < 0 ? 'neg' : '');
+          return `<span class="news-chip mono ${c}">${esc(sym)} ${Number(val) > 0 ? '+' : ''}${Number(val).toFixed(2)}</span>`;
+        }).join('');
+        return `
+          <article class="news-item ${isFlash ? 'is-flash' : ''}">
+            <div class="news-top">
+              <span class="micro-tag">${esc(n.fuente)} • ${esc(n.urgencia)}</span>
+              <span class="mono ${scCls}" style="font-size:10.5px;">${esc(edad)} • Score ${sc > 0 ? '+' : ''}${sc.toFixed(2)}</span>
+            </div>
+            <div class="news-title">${esc(n.titular)}</div>
+            ${n.resumen ? `<div class="news-summary">${esc(n.resumen)}</div>` : ''}
+            ${chips ? `<div class="news-chips">${chips}</div>` : ''}
+          </article>
+        `;
+      }).join('') || '<div class="news-summary">Sin titulares recientes en el feed.</div>';
+    }
+
+    // Calendario macro
+    const calList = $('drawer-cal-list');
+    const eventos = pul.calendario || [];
+    if ($('drawer-cal-count')) {
+      $('drawer-cal-count').textContent = `${(pul.contadores || {}).calendario_vigentes || eventos.length} vigentes`;
+    }
+    if (calList) {
+      calList.innerHTML = eventos.map((ev) => {
+        const imp = String(ev.impacto || 'MEDIO').toUpperCase();
+        const badgeCls = imp === 'CRITICO' || imp === 'ALTO' ? 'badge-warn' : (imp === 'MEDIO' ? 'badge-real' : 'badge-verified');
+        return `
+          <div class="cal-macro-item">
+            <div class="cal-macro-top">
+              <div>
+                <span class="badge ${badgeCls}">${esc(ev.divisa)} • ${esc(imp)}</span>
+                <strong style="margin-left:6px;">${esc(ev.evento)}</strong>
+              </div>
+              <span class="mono cyan" style="font-size:11px;white-space:nowrap;">${esc(fmtCountdownMin(ev.minutos_restantes))}</span>
+            </div>
+            <div class="news-summary mono">${esc(ev.fecha_local)}</div>
+          </div>
+        `;
+      }).join('') || '<div class="news-summary">Sin eventos pendientes en el calendario actual.</div>';
+    }
+  }
+
+  function renderCroCopilot(d) {
+    const cro = (d.suite && d.suite.copiloto_cro) || null;
+    if (!cro) return;
+
+    const est = String(cro.estado_global || 'VERDE').toUpperCase();
+    if ($('cro-global-dot')) $('cro-global-dot').className = `sem-dot ${semClass(est)}`;
+
+    const alertas = cro.alertas || [];
+    const alertasCrit = alertas.filter((a) => a.nivel === 'ROJO' || a.nivel === 'AMBAR');
+    if ($('cro-alerts-pill')) {
+      $('cro-alerts-pill').textContent = alertasCrit.length > 0 ? `${alertasCrit.length} alerta(s)` : 'Disciplina OK';
+      $('cro-alerts-pill').className = `pill-count mono ${alertasCrit.length > 0 ? 'pill-limit' : ''}`;
+    }
+
+    const tel = cro.telemetria_bot || {};
+    if ($('cro-risk-mode-pill')) {
+      if (tel.disponible) {
+        $('cro-risk-mode-pill').textContent = tel.microcapital_activa
+          ? `Micro $${Number(tel.max_riesgo_sl_usd || 4.5).toFixed(2)} (${tel.avance_hacia_dinamico_pct}%)`
+          : 'Dinámico 1%-2%';
+      } else {
+        $('cro-risk-mode-pill').textContent = 'Bot: --';
+      }
+    }
+
+    const ctrl = cro.control_gestion_bot || {};
+    const esAuto = ctrl.modo !== 'MANUAL_CTRL';
+    if ($('cro-bot-ctrl-pill')) {
+      $('cro-bot-ctrl-pill').textContent = esAuto ? 'SL Bot: Protegido (Auto)' : 'SL Bot: Libre (Manual)';
+    }
+    if ($('cro-budget-mini') && tel.disponible) {
+      $('cro-budget-mini').textContent = `Disp. Bot: ${fmtUsd(tel.presupuesto_disponible_usd)} / ${fmtUsd(tel.presupuesto_diario_usd)}`;
+    }
+    if ($('cro-trinquete-tag') && tel.disponible) {
+      $('cro-trinquete-tag').textContent = `ML ${tel.umbral_ml_pct}% • Racha ${tel.racha_perdidas}/${tel.racha_gatillo}`;
+    }
+
+    // Recordatorios
+    const remEl = $('cro-reminders-list');
+    if (remEl) {
+      remEl.innerHTML = (cro.recordatorios || []).map((r) => {
+        const cls = r.estado === 'ALERTA' ? 'estado-alerta' : (r.estado === 'PROTEGER' ? 'estado-proteger' : '');
+        return `
+          <div class="cro-rem-item ${cls}">
+            <strong>${esc(r.titulo)}</strong>
+            <span class="mono">${esc(r.valor)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Checklist interactivo persistido por día en localStorage
+    const chkEl = $('cro-checklist-box');
+    const storageKey = `aquarius_chk_${cro.fecha_local || 'hoy'}`;
+    let savedChk = {};
+    try { savedChk = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) { savedChk = {}; }
+    const chkItems = cro.checklist_base || [];
+    const doneCount = chkItems.filter((c) => !!savedChk[c.id]).length;
+    if ($('cro-checklist-progress')) $('cro-checklist-progress').textContent = `${doneCount}/${chkItems.length}`;
+    if (chkEl) {
+      chkEl.innerHTML = chkItems.map((c) => {
+        const isChecked = !!savedChk[c.id];
+        return `
+          <label class="cro-chk-label ${isChecked ? 'checked' : ''}">
+            <input type="checkbox" data-chk-id="${esc(c.id)}" ${isChecked ? 'checked' : ''} />
+            <span>${esc(c.texto)}</span>
+          </label>
+        `;
+      }).join('');
+      chkEl.querySelectorAll('input[type="checkbox"]').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          savedChk[inp.dataset.chkId] = inp.checked;
+          try { localStorage.setItem(storageKey, JSON.stringify(savedChk)); } catch (_) {}
+          renderCroCopilot(state.data);
+        });
+      });
+    }
+
+    // Alertas adaptativas
+    const alEl = $('cro-alerts-list');
+    if (alEl) {
+      if (alertas.length === 0) {
+        alEl.innerHTML = '<div class="cro-alert-box lvl-ok">Sin señales de Tilt, sobre-correlación ni desgaste horario en este momento.</div>';
+      } else {
+        alEl.innerHTML = alertas.map((a) => {
+          const lvl = String(a.nivel || 'INFO').toLowerCase();
+          return `
+            <div class="cro-alert-box lvl-${esc(lvl)}">
+              <div class="cro-alert-cat">${esc(a.categoria)}</div>
+              <div class="cro-alert-title">${esc(a.titulo)}</div>
+              <div class="cro-alert-detail">${esc(a.detalle)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // Telemetría Bot
+    const telEl = $('cro-bot-telemetry');
+    if (telEl) {
+      if (tel.disponible) {
+        telEl.innerHTML = `
+          <div class="cro-tel-pill"><span>Riesgo Vivo Bot</span><strong class="mono">${fmtUsd(tel.riesgo_vivo_usd)}</strong></div>
+          <div class="cro-tel-pill"><span>Asegurado Trailing</span><strong class="mono pos">${fmtUsd(tel.ganancia_asegurada_ts_usd)}</strong></div>
+          <div class="cro-tel-pill"><span>Avance a $${Number(tel.umbral_dinamico_usd || 150).toFixed(0)}</span><strong class="mono cyan">${tel.avance_hacia_dinamico_pct}%</strong></div>
+          <div class="cro-tel-pill"><span>Presupuesto 20%</span><strong class="mono">${fmtUsd(tel.presupuesto_disponible_usd)}</strong></div>
+        `;
+      } else {
+        telEl.innerHTML = '';
+      }
+    }
+
+    // Control de gestión bot
+    const grp = $('bot-mgmt-mode-group');
+    if (grp) {
+      grp.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mgmt === (ctrl.modo || 'AUTO_BOT'));
+        btn.disabled = !state.isLocalApi;
+      });
+    }
+    if ($('cro-ctrl-scope')) {
+      $('cro-ctrl-scope').textContent = state.isLocalApi ? 'Local Editable' : 'Solo lectura web';
+    }
+    if ($('cro-ctrl-desc')) {
+      $('cro-ctrl-desc').textContent = ctrl.descripcion || '';
+    }
+    const rulesEl = $('cro-ctrl-rules');
+    if (rulesEl) {
+      rulesEl.innerHTML = esAuto
+        ? '<span class="rule-chip locked">SL Bot Bloqueado (Sentinel)</span><span class="rule-chip open">TP Editable</span><span class="rule-chip open">Trailing Stop Auto ON</span>'
+        : '<span class="rule-chip open">SL Libre (Manual)</span><span class="rule-chip open">TP Editable</span><span class="rule-chip">Trailing Bot OFF (Fijo)</span>';
+    }
+  }
+
+  async function saveBotManagementMode(modo) {
+    if (!state.isLocalApi) {
+      showToast('El cambio de gestión del Bot solo está disponible en modo local (127.0.0.1:8095).', 'info');
+      return;
+    }
+    try {
+      const res = await fetch('/api/preferencias', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clave: 'modo_gestion_bot', valor: modo }),
+      });
+      const out = await res.json();
+      if (!res.ok || !out.ok) throw new Error(out.error || 'Error guardando preferencia');
+      showToast(
+        modo === 'AUTO_BOT'
+          ? 'Modalidad cambiada a Autogestión Bot (SL Protegido + Trailing ON).'
+          : 'Modalidad cambiada a Gestión Manual (SL/TP editables, entrada fija).',
+        'ok'
+      );
+      await loadSnapshot(true);
+    } catch (err) {
+      showToast(`Error: ${err.message}`, 'err');
+    }
+  }
+
+  function setPulitzerDrawer(open) {
+    state.pulitzerOpen = Boolean(open);
+    const dr = $('pulitzer-drawer');
+    const bd = $('pulitzer-backdrop');
+    if (dr) {
+      dr.classList.toggle('open', state.pulitzerOpen);
+      dr.setAttribute('aria-hidden', state.pulitzerOpen ? 'false' : 'true');
+    }
+    if (bd) {
+      bd.classList.toggle('hidden', !state.pulitzerOpen);
+    }
+  }
+
   function downloadFile(name, content, mime) {
     const blob = new Blob([content], { type: mime });
     const a = document.createElement('a');
@@ -1180,6 +1486,37 @@
       if (!state.selectedDate) return;
       saveNote(`DIA:${state.selectedDate}`, 'DIA', $('day-note-input').value, $('day-note-tag').value);
     });
+
+    // AQUARIUS PROFX: Drawer PULITZER + Copiloto CRO
+    if ($('btn-pulitzer-drawer')) {
+      $('btn-pulitzer-drawer').addEventListener('click', () => setPulitzerDrawer(!state.pulitzerOpen));
+    }
+    if ($('btn-pulitzer-close')) {
+      $('btn-pulitzer-close').addEventListener('click', () => setPulitzerDrawer(false));
+    }
+    if ($('pulitzer-backdrop')) {
+      $('pulitzer-backdrop').addEventListener('click', () => setPulitzerDrawer(false));
+    }
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && state.pulitzerOpen) setPulitzerDrawer(false);
+    });
+
+    const toggleCro = () => {
+      state.croCollapsed = !state.croCollapsed;
+      if ($('cro-body')) $('cro-body').classList.toggle('collapsed', state.croCollapsed);
+      if ($('btn-cro-toggle')) $('btn-cro-toggle').textContent = state.croCollapsed ? '▸ Mostrar' : '▾ Ocultar';
+    };
+    if ($('btn-cro-toggle')) {
+      $('btn-cro-toggle').addEventListener('click', (e) => { e.stopPropagation(); toggleCro(); });
+    }
+    if ($('cro-toggle-head')) {
+      $('cro-toggle-head').addEventListener('click', toggleCro);
+    }
+    if ($('bot-mgmt-mode-group')) {
+      $('bot-mgmt-mode-group').querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => saveBotManagementMode(btn.dataset.mgmt));
+      });
+    }
 
     let lastWebFetchMs = Date.now();
     // Local: refresco en vivo cada 15s | Web 24/7: comprueba nuevos datos cada 5 min (para captar cada ciclo 2h sin recargar)

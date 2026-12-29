@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <title>SUNDAY 4.0 • Libro Cuantitativo (Manual + Bot)</title>
+  <title>AQUARIUS PROFX • Trading Suite (Manual + Bot)</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261228c" />
+  <link rel="stylesheet" href="styles.css?v=20261228d" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="app.js?v=20261228c" defer></script>
+  <script src="app.js?v=20261228d" defer></script>
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -19,13 +20,14 @@
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- TOP BAR DAPP -->
+    <!-- TOP BAR AQUARIUS PROFX -->
     <header class="topbar glass">
       <div class="brand">
-        <div class="brand-logo">S4</div>
+        <div class="brand-logo brand-logo-img"><img src="aquarius_logo.png" alt="AQUARIUS" /></div>
         <div>
           <div class="brand-title-row">
-            <h1 id="account-alias">SUNDAY 4.0 • Cuenta Real</h1>
+            <h1 id="account-alias">AQUARIUS PROFX • Cuenta Real</h1>
+            <span class="badge badge-profx" id="badge-edition">PROFX</span>
             <span class="badge badge-real" id="badge-real">CUENTA REAL</span>
             <span class="badge badge-verified" id="badge-verified">CUADRE VERIFICADO</span>
           </div>
@@ -34,6 +36,11 @@
       </div>
 
       <div class="topbar-actions">
+        <button class="btn btn-pulitzer" id="btn-pulitzer-drawer" title="Abrir Escudo Macro PULITZER">
+          <span class="sem-dot sem-verde" id="pulitzer-top-dot"></span>
+          <span>PULITZER</span>
+          <span class="mono pulitzer-top-tag" id="pulitzer-top-tag">VERDE</span>
+        </button>
         <div class="mode-pill" id="mode-pill">
           <span class="pulse-dot"></span>
           <span id="mode-label">Conectando...</span>
@@ -121,6 +128,63 @@
       </div>
       <div id="open-positions-body" class="open-positions-empty">
         Sin posiciones abiertas en este momento.
+      </div>
+    </section>
+
+    <!-- PILAR 3: COPILOTO CRO ADAPTATIVO -->
+    <section class="cro-strip glass" id="cro-copilot-section">
+      <div class="cro-strip-head" id="cro-toggle-head" role="button" tabindex="0" aria-expanded="true">
+        <div class="cro-head-left">
+          <span class="sem-dot sem-verde" id="cro-global-dot"></span>
+          <strong>Copiloto CRO Adaptativo</strong>
+          <span class="pill-count mono" id="cro-alerts-pill">0 alertas</span>
+          <span class="pill-count pill-bot mono" id="cro-risk-mode-pill">Riesgo: --</span>
+          <span class="pill-count pill-limit mono" id="cro-bot-ctrl-pill">SL Bot: Protegido</span>
+        </div>
+        <div class="cro-head-right">
+          <span class="micro-tag mono" id="cro-budget-mini">Disp. Diario: --</span>
+          <button class="btn btn-ghost btn-sm" id="btn-cro-toggle" type="button">▾ Ocultar</button>
+        </div>
+      </div>
+
+      <div class="cro-body" id="cro-body">
+        <div class="cro-grid">
+          <!-- Tarjeta A: Recordatorios + Checklist -->
+          <article class="cro-card">
+            <div class="cro-card-head">
+              <h3>Recordatorios Pre-Sesión &amp; Disciplina</h3>
+              <span class="micro-tag mono" id="cro-checklist-progress">0/4</span>
+            </div>
+            <div class="cro-reminders" id="cro-reminders-list"></div>
+            <div class="cro-checklist" id="cro-checklist-box"></div>
+          </article>
+
+          <!-- Tarjeta B: Alertas Adaptativas + Telemetría Bot -->
+          <article class="cro-card">
+            <div class="cro-card-head">
+              <h3>Alertas Adaptativas &amp; Telemetría Bot</h3>
+              <span class="micro-tag mono" id="cro-trinquete-tag">Trinquete: --</span>
+            </div>
+            <div class="cro-alerts-list" id="cro-alerts-list"></div>
+            <div class="cro-bot-telemetry" id="cro-bot-telemetry"></div>
+          </article>
+
+          <!-- Tarjeta C: Control de Gestión del Bot (SL/TP y Trailing) -->
+          <article class="cro-card">
+            <div class="cro-card-head">
+              <h3>Control de Gestión Bot</h3>
+              <span class="micro-tag" id="cro-ctrl-scope">Local Editable</span>
+            </div>
+            <div class="segmented cro-mode-switch" id="bot-mgmt-mode-group">
+              <button class="seg-btn active" data-mgmt="AUTO_BOT" type="button">Autogestión Bot (SL Protegido)</button>
+              <button class="seg-btn" data-mgmt="MANUAL_CTRL" type="button">Gestión Manual (SL/TP Libres)</button>
+            </div>
+            <p class="cro-ctrl-desc" id="cro-ctrl-desc">
+              Autogestión del Bot activa: Break-Even y Trailing Stop automáticos; SL protegido contra cambios manuales y TP editable.
+            </p>
+            <div class="cro-ctrl-rules" id="cro-ctrl-rules"></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -647,9 +711,55 @@
     </section>
 
     <footer class="footer mono">
-      <span>SUNDAY 4.0 exp • Libro Cuantitativo Cuenta Real (Manual + Bot • Solo Lectura MT5)</span>
+      <span>AQUARIUS PROFX • Trading Suite (Manual + Bot • Solo Lectura MT5)</span>
       <span id="footer-updated">Actualizado: --</span>
     </footer>
   </div>
+
+  <!-- PILAR 2: DRAWER LATERAL DESPLEGABLE PULITZER -->
+  <div class="drawer-backdrop hidden" id="pulitzer-backdrop" aria-hidden="true"></div>
+  <aside class="pulitzer-drawer glass" id="pulitzer-drawer" aria-label="Panel Macro PULITZER" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-title-row">
+          <span class="sem-dot sem-verde" id="drawer-sem-dot"></span>
+          <h2>Escudo Macro PULITZER</h2>
+          <span class="badge badge-verified" id="drawer-sem-badge">VERDE</span>
+        </div>
+        <p class="panel-sub" id="drawer-updated">Sincronizando feed macro...</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-pulitzer-close" type="button" title="Cerrar (Esc)">✕</button>
+    </div>
+
+    <div class="drawer-banner" id="drawer-sem-banner">
+      Ventana macro despejada.
+    </div>
+
+    <div class="drawer-scroll">
+      <section class="drawer-section">
+        <div class="drawer-sec-head">
+          <h3>Impacto Operativo por Activo</h3>
+          <span class="micro-tag">Tus activos</span>
+        </div>
+        <div class="impact-grid" id="drawer-impact-list"></div>
+      </section>
+
+      <section class="drawer-section">
+        <div class="drawer-sec-head">
+          <h3>Flashes Críticos &amp; Noticias</h3>
+          <span class="micro-tag mono" id="drawer-flashes-count">0 flashes</span>
+        </div>
+        <div class="news-list" id="drawer-news-list"></div>
+      </section>
+
+      <section class="drawer-section">
+        <div class="drawer-sec-head">
+          <h3>Calendario Económico</h3>
+          <span class="micro-tag mono" id="drawer-cal-count">0 eventos</span>
+        </div>
+        <div class="cal-macro-list" id="drawer-cal-list"></div>
+      </section>
+    </div>
+  </aside>
 </body>
 </html>
