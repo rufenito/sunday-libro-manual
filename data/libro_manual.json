@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "AQUARIUS_PROFX_SUITE_2_0",
-  "actualizado_local": "2026-12-29 00:57:29 -04:00",
-  "actualizado_utc": "2026-12-29T04:57:29.820394+00:00",
+  "actualizado_local": "2026-12-29 02:22:26 -04:00",
+  "actualizado_utc": "2026-12-29T06:22:26.919040+00:00",
   "cuenta": {
     "alias": "AQUARIUS PROFX • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -13,10 +13,10 @@
     "capital_inicial_ciclo_usd": 51.79,
     "ancla_local": "2026-12-27T21:25:00-04:00",
     "balance_usd": 110.99,
-    "equity_usd": 113.77,
-    "flotante_manual_usd": 2.78,
+    "equity_usd": 114.19,
+    "flotante_manual_usd": 3.2,
     "flotante_bot_usd": 0.0,
-    "flotante_total_usd": 2.78,
+    "flotante_total_usd": 3.2,
     "posiciones_abiertas_n": 1,
     "posiciones_abiertas_bot_n": 0,
     "ordenes_limit_bot_n": 0,
@@ -38,7 +38,7 @@
     },
     "pulitzer": {
       "disponible": true,
-      "actualizado_local": "2026-12-29 00:46:55 -04:00",
+      "actualizado_local": "2026-12-29 02:15:46 -04:00",
       "semaforo": "VERDE",
       "motivo_semaforo": "Ventana macro despejada: sin eventos de alto impacto en <24h ni flashes urgentes recientes.",
       "contadores": {
@@ -54,7 +54,7 @@
         "impacto": "BAJO",
         "fecha_utc": "2026-12-29 14:00 UTC",
         "fecha_local": "2026-12-29 10:00 -04:00",
-        "minutos_restantes": 543,
+        "minutos_restantes": 458,
         "activos_sensibles": [
           "US TECH 100",
           "US SP 500",
@@ -73,7 +73,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-29 14:00 UTC",
           "fecha_local": "2026-12-29 10:00 -04:00",
-          "minutos_restantes": 543,
+          "minutos_restantes": 458,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -91,7 +91,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-29 14:00 UTC",
           "fecha_local": "2026-12-29 10:00 -04:00",
-          "minutos_restantes": 543,
+          "minutos_restantes": 458,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -109,7 +109,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-29 21:30 UTC",
           "fecha_local": "2026-12-29 17:30 -04:00",
-          "minutos_restantes": 993,
+          "minutos_restantes": 908,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -127,7 +127,7 @@
           "impacto": "ALTO",
           "fecha_utc": "2026-12-30 19:00 UTC",
           "fecha_local": "2026-12-30 15:00 -04:00",
-          "minutos_restantes": 2283,
+          "minutos_restantes": 2198,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -145,7 +145,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 07:00 UTC",
           "fecha_local": "2026-12-30 03:00 -04:00",
-          "minutos_restantes": 1563,
+          "minutos_restantes": 1478,
           "activos_sensibles": [
             "UK 100",
             "GBPUSD",
@@ -159,7 +159,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 08:00 UTC",
           "fecha_local": "2026-12-30 04:00 -04:00",
-          "minutos_restantes": 1623,
+          "minutos_restantes": 1538,
           "activos_sensibles": []
         },
         {
@@ -168,7 +168,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 08:00 UTC",
           "fecha_local": "2026-12-30 04:00 -04:00",
-          "minutos_restantes": 1623,
+          "minutos_restantes": 1538,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -184,7 +184,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 09:00 UTC",
           "fecha_local": "2026-12-30 05:00 -04:00",
-          "minutos_restantes": 1683,
+          "minutos_restantes": 1598,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -200,7 +200,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 09:00 UTC",
           "fecha_local": "2026-12-30 05:00 -04:00",
-          "minutos_restantes": 1683,
+          "minutos_restantes": 1598,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -216,7 +216,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 14:45 UTC",
           "fecha_local": "2026-12-30 10:45 -04:00",
-          "minutos_restantes": 2028,
+          "minutos_restantes": 1943,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -234,7 +234,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 15:30 UTC",
           "fecha_local": "2026-12-30 11:30 -04:00",
-          "minutos_restantes": 2073,
+          "minutos_restantes": 1988,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -252,7 +252,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 00:00 UTC",
           "fecha_local": "2026-12-30 20:00 -04:00",
-          "minutos_restantes": 2583,
+          "minutos_restantes": 2498,
           "activos_sensibles": [
             "JAPAN 225",
             "USDJPY",
@@ -268,7 +268,7 @@
           "resumen": "President Donald Trump says the biggest danger to the U.S. is the Federal Reserve. But is anyone listening? Wall Street has tuned out the president’s attacks, and Democrats are vowing to block any Trump moves to exert influence.",
           "fecha_utc": "2026-12-28 20:59 UTC",
           "fecha_local": "2026-12-28 16:59",
-          "edad_min": 478,
+          "edad_min": 563,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -287,7 +287,7 @@
           "resumen": "The US Dollar (USD) remains in the driver’s seat amid a scarce economic docket this week, with traders eyeing the release of the minutes of the Federal Reserve’s last monetary policy meeting in December.",
           "fecha_utc": "2026-12-28 20:12 UTC",
           "fecha_local": "2026-12-28 16:12",
-          "edad_min": 525,
+          "edad_min": 610,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -306,7 +306,7 @@
           "resumen": "Goldman Sachs expects the Fed will squeeze in a rate cut by the end of 2027, but the bank is less cheery about the labor and housing markets.",
           "fecha_utc": "2026-12-28 15:01 UTC",
           "fecha_local": "2026-12-28 11:01",
-          "edad_min": 836,
+          "edad_min": 921,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -325,7 +325,7 @@
           "resumen": "The British Pound (GBP) posts losses against a firmer US Dollar (USD) on Monday, amid concerns about the US restrictions on chip exports to China and investors' bets on further Federal Reserve (Fed) interest rate hikes.",
           "fecha_utc": "2026-12-28 07:06 UTC",
           "fecha_local": "2026-12-28 03:06",
-          "edad_min": 1311,
+          "edad_min": 1396,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -344,7 +344,7 @@
           "resumen": "Silver price (XAG/USD) plummets over 2% at around $41.70 in the Asian session on Monday. The white metal faces intense selling pressure as financial markets are confident that the Federal Reserve (Fed) will maintain a hawkish stance in the ",
           "fecha_utc": "2026-12-28 04:06 UTC",
           "fecha_local": "2026-12-28 00:06",
-          "edad_min": 1491,
+          "edad_min": 1576,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -363,7 +363,7 @@
           "resumen": "Oil and gold industries look particularly vulnerable to crashing, according to this research",
           "fecha_utc": "2026-12-27 13:15 UTC",
           "fecha_local": "2026-12-27 09:15",
-          "edad_min": 2382,
+          "edad_min": 2467,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.75,
@@ -377,7 +377,7 @@
           "resumen": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”",
           "fecha_utc": "2026-12-24 13:05 UTC",
           "fecha_local": "2026-12-24 09:05",
-          "edad_min": 6712,
+          "edad_min": 6797,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -396,7 +396,7 @@
           "resumen": "The Japanese Yen (JPY) edges lower against the US Dollar (USD) in a calm pre-Christmas session on Thursday, as the hot US inflation and solid growth figures seen on Wednesday cemented hopes of further Federal Reserve (Fed) rate hikes next y",
           "fecha_utc": "2026-12-24 11:32 UTC",
           "fecha_local": "2026-12-24 07:32",
-          "edad_min": 6805,
+          "edad_min": 6890,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -500,7 +500,7 @@
       ],
       "telemetria_bot": {
         "disponible": true,
-        "actualizado_local": "2026-12-29 00:57:28 -04:00",
+        "actualizado_local": "2026-12-29 02:22:26 -04:00",
         "modo_riesgo": "TOPE_FIJO_CON_TS",
         "microcapital_activa": true,
         "max_riesgo_sl_usd": 4.5,
@@ -516,10 +516,9 @@
         "riesgo_vivo_usd": 0.0,
         "ganancia_asegurada_ts_usd": 0.0,
         "ultimos_vetos": {
-          "DESCARTADA_ML": 4,
-          "VETO_SPREAD": 3,
-          "VETO_SMC_MURO_POI_OPUESTO": 3,
-          "VETO_SPREAD_ANOMALO": 2
+          "VETO_SPREAD": 10,
+          "VETO_SPREAD_ANOMALO": 3,
+          "VETO_SMC_MURO_POI_OPUESTO": 1
         }
       },
       "control_gestion_bot": {
@@ -3128,11 +3127,11 @@
       "estrategia": "DISCRECIONAL",
       "volume": 0.1,
       "price_open": 26494.75,
-      "price_current": 26524.25,
-      "sl": 26499.81,
+      "price_current": 26528.25,
+      "sl": 26496.57,
       "tp": 26753.04,
       "swap": -0.37,
-      "profit_usd": 2.78,
+      "profit_usd": 3.2,
       "open_local": "2026-12-28 12:25:07"
     }
   ],
@@ -7518,96 +7517,96 @@
   "bot": {
     "estado": {
       "activo": true,
-      "actualizado_local": "2026-12-29 00:57:28 -04:00",
+      "actualizado_local": "2026-12-29 02:22:26 -04:00",
       "directiva_riesgo": "MICRO_CAPITAL_MAX_4.50_USD_HASTA_150_USD_CON_TS",
       "tope_microcapital_usd": 4.5,
       "umbral_actual": 0.6,
       "racha_perdidas_actual": 1,
-      "senales_auditadas_total": 342,
+      "senales_auditadas_total": 380,
       "miembros_activos_n": 28,
       "ordenes_limit_n": 0,
       "presupuesto_diario_usd": 22.2,
       "presupuesto_disponible_usd": 22.2,
       "ultimas_senales": [
         {
-          "fecha_local": "2026-12-29 00:30:03",
-          "activo": "GERMANY_40",
-          "tf": "M15",
-          "estrategia": "FBEXP",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SPREAD_ANOMALO",
-          "motivo": "Spread anómalo 6.6x >= 3.0x del normal (vivo=3.3 vs ref=0.5; 13.2% del SL — horario ilíquido/shock)."
-        },
-        {
-          "fecha_local": "2026-12-29 00:30:03",
-          "activo": "BTCUSD",
-          "tf": "M5",
-          "estrategia": "S4_OB_REENTRY",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SPREAD",
-          "motivo": "spread/SL=0.27 > 0.25 (spread=18.424, ref=2.424)"
-        },
-        {
-          "fecha_local": "2026-12-29 00:19:59",
-          "activo": "XAUUSD",
-          "tf": "M5",
-          "estrategia": "PATRON_CHARTISTA",
-          "lado": "SELL",
-          "prob_ml": 0.0,
-          "decision": "VETO_SMC_MURO_POI_OPUESTO",
-          "motivo": "SELL encima/dentro de soporte SMC fresco FVG [3605.85..3610.27] (respeto=45.3%)"
-        },
-        {
-          "fecha_local": "2026-12-29 00:05:03",
+          "fecha_local": "2026-12-29 02:15:02",
           "activo": "UK_100",
           "tf": "M1",
           "estrategia": "MAS_SWING_T",
           "lado": "BUY",
           "prob_ml": 0.0,
           "decision": "VETO_SPREAD",
-          "motivo": "spread/SL=0.45 > 0.25 (spread=2.78, ref=0.6)"
+          "motivo": "spread/SL=0.26 > 0.25 (spread=2.78, ref=0.6)"
         },
         {
-          "fecha_local": "2026-12-29 00:05:03",
-          "activo": "XAUUSD",
-          "tf": "M5",
-          "estrategia": "PATRON_CHARTISTA",
-          "lado": "BUY",
-          "prob_ml": 0.457,
-          "decision": "DESCARTADA_ML",
-          "motivo": "prob=0.457 < umb=0.60"
-        },
-        {
-          "fecha_local": "2026-12-29 00:00:02",
-          "activo": "GBPUSD",
-          "tf": "H1",
-          "estrategia": "RADAR_LIMIT_POI",
-          "lado": "SELL",
-          "prob_ml": 0.325,
-          "decision": "LIMIT_RADAR_DESCARTADA_ML",
-          "motivo": "prob=0.325 < grad=0.55 POI=IFVG"
-        },
-        {
-          "fecha_local": "2026-12-29 00:00:02",
-          "activo": "USDCAD",
-          "tf": "H1",
-          "estrategia": "RADAR_LIMIT_POI",
-          "lado": "SELL",
-          "prob_ml": 0.376,
-          "decision": "LIMIT_RADAR_DESCARTADA_ML",
-          "motivo": "prob=0.376 < grad=0.55 POI=OB_SWEEP"
-        },
-        {
-          "fecha_local": "2026-12-28 23:55:03",
+          "fecha_local": "2026-12-29 02:15:02",
           "activo": "BTCUSD",
           "tf": "M5",
-          "estrategia": "PATRON_CHARTISTA",
+          "estrategia": "S4_OB_REENTRY",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD",
+          "motivo": "spread/SL=0.32 > 0.25 (spread=18.424, ref=2.424)"
+        },
+        {
+          "fecha_local": "2026-12-29 02:15:02",
+          "activo": "BTCUSD",
+          "tf": "M5",
+          "estrategia": "S2_BREAKER_BLOCK",
           "lado": "BUY",
           "prob_ml": 0.0,
           "decision": "VETO_SPREAD_ANOMALO",
-          "motivo": "Spread anómalo 7.6x >= 3.0x del normal (vivo=18.424 vs ref=2.424; 5.3% del SL — horario ilíquido/shock)."
+          "motivo": "Spread anómalo 7.6x >= 3.0x del normal (vivo=18.424 vs ref=2.424; 12.7% del SL — horario ilíquido/shock)."
+        },
+        {
+          "fecha_local": "2026-12-29 02:13:04",
+          "activo": "UK_100",
+          "tf": "M1",
+          "estrategia": "MAS_SWING_T",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD",
+          "motivo": "spread/SL=0.25 > 0.25 (spread=2.78, ref=0.6)"
+        },
+        {
+          "fecha_local": "2026-12-29 02:10:04",
+          "activo": "UK_100",
+          "tf": "M1",
+          "estrategia": "MAS_SWING_T",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD",
+          "motivo": "spread/SL=0.27 > 0.25 (spread=2.78, ref=0.6)"
+        },
+        {
+          "fecha_local": "2026-12-29 02:09:02",
+          "activo": "UK_100",
+          "tf": "M1",
+          "estrategia": "MAS_SWING_T",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD",
+          "motivo": "spread/SL=0.31 > 0.25 (spread=2.78, ref=0.6)"
+        },
+        {
+          "fecha_local": "2026-12-29 02:07:04",
+          "activo": "UK_100",
+          "tf": "M1",
+          "estrategia": "MAS_SWING_T",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD",
+          "motivo": "spread/SL=0.38 > 0.25 (spread=2.78, ref=0.6)"
+        },
+        {
+          "fecha_local": "2026-12-29 02:06:07",
+          "activo": "UK_100",
+          "tf": "M1",
+          "estrategia": "MAS_SWING_T",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD",
+          "motivo": "spread/SL=0.46 > 0.25 (spread=2.78, ref=0.6)"
         }
       ]
     },
