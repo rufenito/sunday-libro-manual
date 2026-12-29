@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "AQUARIUS_PROFX_SUITE_2_0",
-  "actualizado_local": "2026-12-29 14:23:23 -04:00",
-  "actualizado_utc": "2026-12-29T18:23:23.821451+00:00",
+  "actualizado_local": "2026-12-29 14:57:28 -04:00",
+  "actualizado_utc": "2026-12-29T18:57:28.978502+00:00",
   "cuenta": {
     "alias": "AQUARIUS PROFX • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -12,21 +12,21 @@
     "es_cuenta_real": true,
     "capital_inicial_ciclo_usd": 51.79,
     "ancla_local": "2026-12-27T21:25:00-04:00",
-    "balance_usd": 35.95,
-    "equity_usd": 40.23,
-    "flotante_manual_usd": 4.28,
+    "balance_usd": 28.39,
+    "equity_usd": 30.27,
+    "flotante_manual_usd": 1.88,
     "flotante_bot_usd": 0.0,
-    "flotante_total_usd": 4.28,
-    "posiciones_abiertas_n": 2,
+    "flotante_total_usd": 1.88,
+    "posiciones_abiertas_n": 4,
     "posiciones_abiertas_bot_n": 0,
     "ordenes_limit_bot_n": 0,
-    "pnl_hoy_usd": -70.76,
-    "pnl_7d_usd": -4.99,
-    "pnl_mes_usd": -4.99,
+    "pnl_hoy_usd": -78.32,
+    "pnl_7d_usd": -12.55,
+    "pnl_mes_usd": -12.55,
     "pnl_hoy_bot_usd": -4.28,
     "pnl_7d_bot_usd": -14.36,
     "pnl_mes_bot_usd": -14.36,
-    "pnl_hoy_total_usd": -75.04
+    "pnl_hoy_total_usd": -82.6
   },
   "suite": {
     "marca": "AQUARIUS",
@@ -54,7 +54,7 @@
         "impacto": "BAJO",
         "fecha_utc": "2026-12-29 21:30 UTC",
         "fecha_local": "2026-12-29 17:30 -04:00",
-        "minutos_restantes": 187,
+        "minutos_restantes": 153,
         "activos_sensibles": [
           "US TECH 100",
           "US SP 500",
@@ -73,7 +73,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-29 21:30 UTC",
           "fecha_local": "2026-12-29 17:30 -04:00",
-          "minutos_restantes": 187,
+          "minutos_restantes": 153,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -91,7 +91,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 07:00 UTC",
           "fecha_local": "2026-12-30 03:00 -04:00",
-          "minutos_restantes": 757,
+          "minutos_restantes": 723,
           "activos_sensibles": [
             "UK 100",
             "GBPUSD",
@@ -105,7 +105,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 08:00 UTC",
           "fecha_local": "2026-12-30 04:00 -04:00",
-          "minutos_restantes": 817,
+          "minutos_restantes": 783,
           "activos_sensibles": []
         },
         {
@@ -114,7 +114,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 08:00 UTC",
           "fecha_local": "2026-12-30 04:00 -04:00",
-          "minutos_restantes": 817,
+          "minutos_restantes": 783,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -130,7 +130,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 09:00 UTC",
           "fecha_local": "2026-12-30 05:00 -04:00",
-          "minutos_restantes": 877,
+          "minutos_restantes": 843,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -146,7 +146,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 09:00 UTC",
           "fecha_local": "2026-12-30 05:00 -04:00",
-          "minutos_restantes": 877,
+          "minutos_restantes": 843,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -162,7 +162,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 14:45 UTC",
           "fecha_local": "2026-12-30 10:45 -04:00",
-          "minutos_restantes": 1222,
+          "minutos_restantes": 1188,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -180,7 +180,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 15:30 UTC",
           "fecha_local": "2026-12-30 11:30 -04:00",
-          "minutos_restantes": 1267,
+          "minutos_restantes": 1233,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -198,7 +198,7 @@
           "impacto": "ALTO",
           "fecha_utc": "2026-12-30 19:00 UTC",
           "fecha_local": "2026-12-30 15:00 -04:00",
-          "minutos_restantes": 1477,
+          "minutos_restantes": 1443,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -216,7 +216,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 00:00 UTC",
           "fecha_local": "2026-12-30 20:00 -04:00",
-          "minutos_restantes": 1777,
+          "minutos_restantes": 1743,
           "activos_sensibles": [
             "JAPAN 225",
             "USDJPY",
@@ -230,7 +230,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 01:30 UTC",
           "fecha_local": "2026-12-30 21:30 -04:00",
-          "minutos_restantes": 1867,
+          "minutos_restantes": 1833,
           "activos_sensibles": []
         },
         {
@@ -239,7 +239,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 01:30 UTC",
           "fecha_local": "2026-12-30 21:30 -04:00",
-          "minutos_restantes": 1867,
+          "minutos_restantes": 1833,
           "activos_sensibles": []
         }
       ],
@@ -250,7 +250,7 @@
           "resumen": "President Donald Trump says the biggest danger to the U.S. is the Federal Reserve. But is anyone listening? Wall Street has tuned out the president’s attacks, and Democrats are vowing to block any Trump moves to exert influence.",
           "fecha_utc": "2026-12-28 20:59 UTC",
           "fecha_local": "2026-12-28 16:59",
-          "edad_min": 1284,
+          "edad_min": 1318,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -269,7 +269,7 @@
           "resumen": "The US Dollar (USD) remains in the driver’s seat amid a scarce economic docket this week, with traders eyeing the release of the minutes of the Federal Reserve’s last monetary policy meeting in December.",
           "fecha_utc": "2026-12-28 20:12 UTC",
           "fecha_local": "2026-12-28 16:12",
-          "edad_min": 1331,
+          "edad_min": 1365,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -288,7 +288,7 @@
           "resumen": "Goldman Sachs expects the Fed will squeeze in a rate cut by the end of 2027, but the bank is less cheery about the labor and housing markets.",
           "fecha_utc": "2026-12-28 15:01 UTC",
           "fecha_local": "2026-12-28 11:01",
-          "edad_min": 1642,
+          "edad_min": 1676,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -307,7 +307,7 @@
           "resumen": "The British Pound (GBP) posts losses against a firmer US Dollar (USD) on Monday, amid concerns about the US restrictions on chip exports to China and investors' bets on further Federal Reserve (Fed) interest rate hikes.",
           "fecha_utc": "2026-12-28 07:06 UTC",
           "fecha_local": "2026-12-28 03:06",
-          "edad_min": 2117,
+          "edad_min": 2151,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -326,7 +326,7 @@
           "resumen": "Silver price (XAG/USD) plummets over 2% at around $41.70 in the Asian session on Monday. The white metal faces intense selling pressure as financial markets are confident that the Federal Reserve (Fed) will maintain a hawkish stance in the ",
           "fecha_utc": "2026-12-28 04:06 UTC",
           "fecha_local": "2026-12-28 00:06",
-          "edad_min": 2297,
+          "edad_min": 2331,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -345,7 +345,7 @@
           "resumen": "Oil and gold industries look particularly vulnerable to crashing, according to this research",
           "fecha_utc": "2026-12-27 13:15 UTC",
           "fecha_local": "2026-12-27 09:15",
-          "edad_min": 3188,
+          "edad_min": 3222,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.75,
@@ -359,7 +359,7 @@
           "resumen": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”",
           "fecha_utc": "2026-12-24 13:05 UTC",
           "fecha_local": "2026-12-24 09:05",
-          "edad_min": 7518,
+          "edad_min": 7552,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -378,7 +378,7 @@
           "resumen": "The Japanese Yen (JPY) edges lower against the US Dollar (USD) in a calm pre-Christmas session on Thursday, as the hot US inflation and solid growth figures seen on Wednesday cemented hopes of further Federal Reserve (Fed) rate hikes next y",
           "fecha_utc": "2026-12-24 11:32 UTC",
           "fecha_local": "2026-12-24 07:32",
-          "edad_min": 7611,
+          "edad_min": 7645,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -408,6 +408,20 @@
           "lectura": "Impacto directo de política monetaria Fed y datos macro USD; cuidar correlación simultánea en pares dólar."
         },
         {
+          "activo": "US SP 500",
+          "clase": "INDICES_US",
+          "sesgo_macro": "NEUTRAL / VOLATIL",
+          "score": 0.0,
+          "lectura": "Volatilidad elevada en apertura NY y noticias de tasas/confianza; evitar perseguir rupturas sin confirmación."
+        },
+        {
+          "activo": "US TECH 100",
+          "clase": "INDICES_US",
+          "sesgo_macro": "NEUTRAL / VOLATIL",
+          "score": 0.0,
+          "lectura": "Volatilidad elevada en apertura NY y noticias de tasas/confianza; evitar perseguir rupturas sin confirmación."
+        },
+        {
           "activo": "XAUUSD",
           "clase": "METALES",
           "sesgo_macro": "NEUTRAL / VOLATIL",
@@ -420,20 +434,6 @@
           "sesgo_macro": "NEUTRAL / VOLATIL",
           "score": 0.0,
           "lectura": "Reaccionan al sentimiento global risk-on/risk-off y spreads de apertura europea."
-        },
-        {
-          "activo": "USDCAD",
-          "clase": "FX_USD",
-          "sesgo_macro": "NEUTRAL / VOLATIL",
-          "score": 0.0,
-          "lectura": "Impacto directo de política monetaria Fed y datos macro USD; cuidar correlación simultánea en pares dólar."
-        },
-        {
-          "activo": "GBPUSD",
-          "clase": "FX_USD",
-          "sesgo_macro": "NEUTRAL / VOLATIL",
-          "score": 0.0,
-          "lectura": "Impacto directo de política monetaria Fed y datos macro USD; cuidar correlación simultánea en pares dólar."
         }
       ]
     },
@@ -444,13 +444,13 @@
         {
           "id": "tope_diario",
           "titulo": "Tope de pérdida diaria",
-          "valor": "Manual -8% ($2.88) • Bot -20% ($7.19)",
+          "valor": "Manual -8% ($2.27) • Bot -20% ($5.68)",
           "estado": "ALERTA"
         },
         {
           "id": "riesgo_trade",
           "titulo": "Riesgo sugerido por operación",
-          "valor": "1%–2% ($0.36 a $0.72 USD)",
+          "valor": "1%–2% ($0.28 a $0.57 USD)",
           "estado": "OK"
         },
         {
@@ -471,7 +471,7 @@
         },
         {
           "id": "chk_riesgo",
-          "texto": "Riesgo por operación acotado a 1%–2% ($0.36–$0.72)."
+          "texto": "Riesgo por operación acotado a 1%–2% ($0.28–$0.57)."
         },
         {
           "id": "chk_corr",
@@ -498,7 +498,7 @@
           "nivel": "AMBAR",
           "categoria": "DISCIPLINA ACTIVO",
           "titulo": "Desgaste diario en US TECH 100",
-          "detalle": "Llevas 3 pérdidas hoy en US TECH 100. Evita sobre-operar este símbolo."
+          "detalle": "Llevas 4 pérdidas hoy en US TECH 100. Evita sobre-operar este símbolo."
         },
         {
           "codigo": "RACHA_DIA_JAPAN 225",
@@ -515,42 +515,47 @@
           "detalle": "Riesgo compartido entre: EURUSD (SELL), USDJPY (BUY). Controla exposición combinada."
         },
         {
+          "codigo": "CORR_INDICES_US_SELL",
+          "nivel": "AMBAR",
+          "categoria": "EXPOSICIÓN CORRELACIONADA",
+          "titulo": "Concentración INDICES_US_SELL (2 posiciones)",
+          "detalle": "Riesgo compartido entre: US SP 500 (SELL), US TECH 100 (SELL). Controla exposición combinada."
+        },
+        {
           "codigo": "HORA_DEBIL_14",
           "nivel": "AMBAR",
           "categoria": "VENTANA HORARIA",
           "titulo": "Franja horaria débil (14:00 -04:00)",
-          "detalle": "Tu historial en la hora 14:00 muestra 4 trades, WR 25.0% y PnL $-10.40. Reduce lotaje o espera confirmación extra."
+          "detalle": "Tu historial en la hora 14:00 muestra 5 trades, WR 20.0% y PnL $-17.96. Reduce lotaje o espera confirmación extra."
         },
         {
           "codigo": "BOT_MICROCAPITAL",
           "nivel": "INFO",
           "categoria": "DIRECTIVA MICRO-CAPITAL",
-          "titulo": "Tope temporal $4.50 activo (24.0% hacia $150)",
+          "titulo": "Tope temporal $4.50 activo (18.9% hacia $150)",
           "detalle": "Techo SL efectivo actual: $4.50 (incluye $0.00 asegurados por TS)."
         }
       ],
       "telemetria_bot": {
         "disponible": true,
-        "actualizado_local": "2026-12-29 14:23:20 -04:00",
+        "actualizado_local": "2026-12-29 14:57:26 -04:00",
         "modo_riesgo": "TOPE_FIJO_CON_TS",
         "microcapital_activa": true,
         "max_riesgo_sl_usd": 4.5,
         "umbral_dinamico_usd": 150.0,
-        "avance_hacia_dinamico_pct": 24.0,
+        "avance_hacia_dinamico_pct": 18.9,
         "techo_efectivo_con_ts_usd": 4.5,
         "umbral_ml_pct": 60.0,
         "racha_perdidas": 1,
         "racha_gatillo": 4,
         "escalones_trinquete": 1,
-        "presupuesto_diario_usd": 8.05,
-        "presupuesto_disponible_usd": 3.77,
+        "presupuesto_diario_usd": 6.53,
+        "presupuesto_disponible_usd": 2.25,
         "riesgo_vivo_usd": 0.0,
         "ganancia_asegurada_ts_usd": 0.0,
         "ultimos_vetos": {
-          "VETO_SPREAD": 6,
-          "VETO_SPREAD_ANOMALO": 4,
-          "DESCARTADA_ML": 3,
-          "VETO_SMC_MURO_POI_OPUESTO": 2
+          "VETO_SPREAD_ANOMALO": 8,
+          "VETO_SPREAD": 7
         }
       },
       "control_gestion_bot": {
@@ -564,21 +569,30 @@
   },
   "auditoria": {
     "cuadre_verificado": false,
-    "balance_reconstruido_usd": 32.44,
-    "balance_mt5_usd": 35.95,
+    "balance_reconstruido_usd": 24.88,
+    "balance_mt5_usd": 28.39,
     "diferencia_usd": -3.51,
-    "n_trades_manual": 133,
-    "pnl_manual_usd": -4.99,
+    "n_trades_manual": 134,
+    "pnl_manual_usd": -12.55,
     "n_trades_bot": 6,
     "pnl_bot_usd": -14.36,
-    "hash_datos": "50c891960b02df8cfbbcb9756c90c2536d70d749f3edbf4db77b1ef73a1bbdd9",
+    "hash_datos": "e2e832e611fb7d530f3ac3d75ac8bca251361aefa0b9a02a0b3b99aa90ff3dd6",
     "bloque": {
-      "bloque_n": 108,
-      "hash_actual": "50c891960b02df8c:0af5f5ab7ffe42e75b5733023dd8eb3e3a5ddaa07cd33833",
-      "hash_previo": "72d17bef871c402c:aaf7715f69a61b21f5ad7a00e928c46a15ed0c4d4916e2ea",
-      "sellado_local": "2026-12-29 13:22:39"
+      "bloque_n": 109,
+      "hash_actual": "e2e832e611fb7d53:45b0def28e510c0f2dfc6657d0a2ae50219180b8d14d4812",
+      "hash_previo": "50c891960b02df8c:0af5f5ab7ffe42e75b5733023dd8eb3e3a5ddaa07cd33833",
+      "sellado_local": "2026-12-29 14:46:46"
     },
     "cadena_bloques": [
+      {
+        "id": 109,
+        "fecha_local": "2026-12-29 14:46:46",
+        "n_trades": 140,
+        "balance_usd": 28.39,
+        "pnl_neto_usd": -26.91,
+        "hash_snapshot": "e2e832e611fb7d53:45b0def28e510c0f2dfc6657d0a2ae50219180b8d14d4812",
+        "hash_previo": "50c891960b02df8c:0af5f5ab7ffe42e75b5733023dd8eb3e3a5ddaa07cd33833"
+      },
       {
         "id": 108,
         "fecha_local": "2026-12-29 13:22:39",
@@ -641,36 +655,27 @@
         "pnl_neto_usd": -12.91,
         "hash_snapshot": "abe4b5f39d066b05:4980e12b67444ed805c6df7283214964729cafc2a0c13009",
         "hash_previo": "7a2ce1d7bbadc710:05e2481005e1ca1c5c94842ca27f80a311f8b59d4e38848a"
-      },
-      {
-        "id": 101,
-        "fecha_local": "2026-12-29 12:01:17",
-        "n_trades": 131,
-        "balance_usd": 42.18,
-        "pnl_neto_usd": -13.12,
-        "hash_snapshot": "7a2ce1d7bbadc710:05e2481005e1ca1c5c94842ca27f80a311f8b59d4e38848a",
-        "hash_previo": "30030fca3693a7bd:14765a871e6ba853847800ecd0963f2bb0caa3e96cf449c8"
       }
     ]
   },
   "metricas": {
-    "n_trades": 133,
+    "n_trades": 134,
     "wins": 56,
-    "losses": 76,
+    "losses": 77,
     "be": 1,
-    "win_rate_pct": 42.11,
-    "net_pnl_usd": -4.99,
+    "win_rate_pct": 41.79,
+    "net_pnl_usd": -12.55,
     "gross_profit_usd": 240.22,
-    "gross_loss_usd": 245.21,
+    "gross_loss_usd": 252.77,
     "commission_usd": 0.0,
     "swap_usd": -4.4,
     "fee_usd": 0.0,
     "friccion_total_usd": -4.4,
-    "profit_factor": 0.98,
-    "expectancy_usd": -0.04,
+    "profit_factor": 0.95,
+    "expectancy_usd": -0.09,
     "avg_win_usd": 4.29,
-    "avg_loss_usd": 3.23,
-    "payoff_ratio": 1.33,
+    "avg_loss_usd": 3.28,
+    "payoff_ratio": 1.31,
     "best_trade_usd": 22.88,
     "worst_trade_usd": -15.14,
     "max_win_streak": 5,
@@ -679,29 +684,29 @@
     "max_loss_streak_usd": -31.4,
     "racha_actual": {
       "tipo": "LOSS",
-      "n": 5,
-      "usd": -5.77
+      "n": 6,
+      "usd": -13.33
     },
     "max_dd_usd": 148.8,
     "max_dd_pct": 80.47,
-    "ulcer_index": 43.043,
-    "recovery_factor": -0.03,
-    "calmar_ratio": -0.12,
-    "sharpe_trade": -0.007,
-    "sortino_trade": -0.013,
-    "std_dev_usd": 5.36,
-    "z_score": -1.965,
-    "ahpr": 1.0012,
-    "ghpr": 0.9992,
-    "gain_twr_pct": -9.64,
-    "gain_abs_pct": -9.64,
-    "pnl_ex_top3_usd": -56.85,
+    "ulcer_index": 43.418,
+    "recovery_factor": -0.08,
+    "calmar_ratio": -0.3,
+    "sharpe_trade": -0.017,
+    "sortino_trade": -0.031,
+    "std_dev_usd": 5.38,
+    "z_score": -2.025,
+    "ahpr": 1.0,
+    "ghpr": 0.9979,
+    "gain_twr_pct": -24.23,
+    "gain_abs_pct": -24.23,
+    "pnl_ex_top3_usd": -64.41,
     "concentracion_top1_pct": 0.0,
-    "avg_dur_min": 44.7,
+    "avg_dur_min": 44.4,
     "med_dur_min": 18.1,
     "avg_dur_win_min": 51.7,
-    "avg_dur_loss_min": 40.1,
-    "total_lots": 155.3,
+    "avg_dur_loss_min": 39.6,
+    "total_lots": 155.6,
     "longs": {
       "n": 34,
       "wins": 11,
@@ -709,10 +714,10 @@
       "pnl_usd": -20.85
     },
     "shorts": {
-      "n": 99,
+      "n": 100,
       "wins": 45,
-      "wr_pct": 45.45,
-      "pnl_usd": 15.86
+      "wr_pct": 45.0,
+      "pnl_usd": 8.3
     },
     "depositos_post_usd": 0,
     "retiros_post_usd": 0,
@@ -722,23 +727,23 @@
     "gestion_trailing_usd": 156.66
   },
   "metricas_total": {
-    "n_trades": 139,
+    "n_trades": 140,
     "wins": 56,
-    "losses": 82,
+    "losses": 83,
     "be": 1,
-    "win_rate_pct": 40.29,
-    "net_pnl_usd": -19.35,
+    "win_rate_pct": 40.0,
+    "net_pnl_usd": -26.91,
     "gross_profit_usd": 240.22,
-    "gross_loss_usd": 259.57,
+    "gross_loss_usd": 267.13,
     "commission_usd": 0.0,
     "swap_usd": -4.47,
     "fee_usd": 0.0,
     "friccion_total_usd": -4.47,
-    "profit_factor": 0.93,
-    "expectancy_usd": -0.14,
+    "profit_factor": 0.9,
+    "expectancy_usd": -0.19,
     "avg_win_usd": 4.29,
-    "avg_loss_usd": 3.17,
-    "payoff_ratio": 1.36,
+    "avg_loss_usd": 3.22,
+    "payoff_ratio": 1.33,
     "best_trade_usd": 22.88,
     "worst_trade_usd": -15.14,
     "max_win_streak": 5,
@@ -747,29 +752,29 @@
     "max_loss_streak_usd": -41.44,
     "racha_actual": {
       "tipo": "LOSS",
-      "n": 5,
-      "usd": -5.77
+      "n": 6,
+      "usd": -13.33
     },
     "max_dd_usd": 160.44,
     "max_dd_pct": 88.06,
-    "ulcer_index": 47.005,
-    "recovery_factor": -0.12,
-    "calmar_ratio": -0.42,
-    "sharpe_trade": -0.026,
-    "sortino_trade": -0.047,
-    "std_dev_usd": 5.27,
-    "z_score": -1.604,
-    "ahpr": 0.9996,
-    "ghpr": 0.9966,
-    "gain_twr_pct": -37.36,
-    "gain_abs_pct": -37.36,
-    "pnl_ex_top3_usd": -71.21,
+    "ulcer_index": 47.402,
+    "recovery_factor": -0.17,
+    "calmar_ratio": -0.59,
+    "sharpe_trade": -0.036,
+    "sortino_trade": -0.064,
+    "std_dev_usd": 5.29,
+    "z_score": -1.66,
+    "ahpr": 0.998,
+    "ghpr": 0.9948,
+    "gain_twr_pct": -51.96,
+    "gain_abs_pct": -51.96,
+    "pnl_ex_top3_usd": -78.77,
     "concentracion_top1_pct": 0.0,
-    "avg_dur_min": 54.9,
+    "avg_dur_min": 54.6,
     "med_dur_min": 18.1,
     "avg_dur_win_min": 51.7,
-    "avg_dur_loss_min": 57.8,
-    "total_lots": 155.73,
+    "avg_dur_loss_min": 57.1,
+    "total_lots": 156.03,
     "longs": {
       "n": 36,
       "wins": 11,
@@ -777,10 +782,10 @@
       "pnl_usd": -26.2
     },
     "shorts": {
-      "n": 103,
+      "n": 104,
       "wins": 45,
-      "wr_pct": 43.69,
-      "pnl_usd": 6.85
+      "wr_pct": 43.27,
+      "pnl_usd": -0.71
     },
     "depositos_post_usd": 0,
     "retiros_post_usd": 0,
@@ -2397,6 +2402,18 @@
       "dd_pct": -74.69,
       "pnl_usd": -0.2,
       "symbol": "BTCUSD"
+    },
+    {
+      "idx": 134,
+      "label": "#134 US Tech 100",
+      "fecha": "2026-12-29",
+      "hora": "14:46",
+      "balance_usd": 39.24,
+      "gain_twr_pct": -24.23,
+      "dd_usd": -145.68,
+      "dd_pct": -78.78,
+      "pnl_usd": -7.56,
+      "symbol": "US Tech 100"
     }
   ],
   "curva_total": [
@@ -4079,6 +4096,18 @@
       "dd_pct": -82.2,
       "pnl_usd": -0.2,
       "symbol": "BTCUSD"
+    },
+    {
+      "idx": 134,
+      "label": "#134 US Tech 100",
+      "fecha": "2026-12-29",
+      "hora": "14:46",
+      "balance_usd": 24.88,
+      "gain_twr_pct": -51.96,
+      "dd_usd": -157.32,
+      "dd_pct": -86.34,
+      "pnl_usd": -7.56,
+      "symbol": "US Tech 100"
     }
   ],
   "dias": [
@@ -4161,27 +4190,27 @@
     {
       "fecha": "2026-12-29",
       "balance_inicio_usd": 107.48,
-      "balance_fin_usd": 32.44,
+      "balance_fin_usd": 24.88,
       "flujo_neto_usd": 0.0,
-      "n_trades": 56,
+      "n_trades": 57,
       "wins": 19,
-      "losses": 37,
+      "losses": 38,
       "be": 0,
-      "win_rate_pct": 33.93,
-      "pnl_usd": -75.04,
-      "roi_pct": -69.82,
-      "profit_factor": 0.34,
-      "payoff_ratio": 0.65,
+      "win_rate_pct": 33.33,
+      "pnl_usd": -82.6,
+      "roi_pct": -76.85,
+      "profit_factor": 0.31,
+      "payoff_ratio": 0.63,
       "best_usd": 12.19,
       "worst_usd": -15.14,
       "max_dd_usd": 85.72,
-      "lots": 52.58,
-      "pnl_manual_usd": -70.76,
-      "roi_manual_pct": -65.84,
-      "n_trades_manual": 55,
+      "lots": 52.88,
+      "pnl_manual_usd": -78.32,
+      "roi_manual_pct": -72.87,
+      "n_trades_manual": 56,
       "wins_manual": 19,
-      "losses_manual": 36,
-      "wr_manual_pct": 34.55,
+      "losses_manual": 37,
+      "wr_manual_pct": 33.93,
       "parciales_n": 1,
       "trailing_n": 7,
       "pnl_bot_usd": -4.28,
@@ -4194,7 +4223,7 @@
       "max_dd_bot_usd": 4.28,
       "nota": "",
       "etiqueta_nota": "",
-      "hash_dia": "297bb13e4923"
+      "hash_dia": "59606854ac23"
     }
   ],
   "por_activo": [
@@ -4379,24 +4408,6 @@
       "avg_dur_min": 39.2
     },
     {
-      "symbol": "US Tech 100",
-      "n_trades": 13,
-      "wins": 7,
-      "losses": 6,
-      "wr_pct": 53.85,
-      "longs_n": 1,
-      "shorts_n": 12,
-      "lots": 1.3,
-      "gross_profit_usd": 6.74,
-      "gross_loss_usd": 14.54,
-      "swap_usd": 0.16,
-      "net_pnl_usd": -7.8,
-      "profit_factor": 0.46,
-      "payoff_ratio": 0.4,
-      "expectancy_usd": -0.6,
-      "avg_dur_min": 41.8
-    },
-    {
       "symbol": "GBPJPY",
       "n_trades": 5,
       "wins": 1,
@@ -4413,6 +4424,24 @@
       "payoff_ratio": 0.09,
       "expectancy_usd": -2.47,
       "avg_dur_min": 17.3
+    },
+    {
+      "symbol": "US Tech 100",
+      "n_trades": 14,
+      "wins": 7,
+      "losses": 7,
+      "wr_pct": 50.0,
+      "longs_n": 1,
+      "shorts_n": 13,
+      "lots": 1.6,
+      "gross_profit_usd": 6.74,
+      "gross_loss_usd": 22.1,
+      "swap_usd": 0.16,
+      "net_pnl_usd": -15.36,
+      "profit_factor": 0.3,
+      "payoff_ratio": 0.3,
+      "expectancy_usd": -1.1,
+      "avg_dur_min": 39.0
     }
   ],
   "por_hora": [
@@ -4483,10 +4512,10 @@
     {
       "hora": "14:00",
       "hora_num": 14,
-      "n_trades": 4,
+      "n_trades": 5,
       "wins": 1,
-      "wr_pct": 25.0,
-      "pnl_usd": -10.4
+      "wr_pct": 20.0,
+      "pnl_usd": -17.96
     },
     {
       "hora": "16:00",
@@ -4569,10 +4598,10 @@
     },
     {
       "sesion": "Nueva York",
-      "n_trades": 29,
+      "n_trades": 30,
       "wins": 11,
-      "wr_pct": 37.9,
-      "pnl_usd": 0.58
+      "wr_pct": 36.7,
+      "pnl_usd": -6.98
     },
     {
       "sesion": "After-Hours / Cierre NY",
@@ -4592,10 +4621,10 @@
     },
     {
       "dia": "Martes",
-      "n_trades": 54,
+      "n_trades": 55,
       "wins": 19,
-      "wr_pct": 35.2,
-      "pnl_usd": -70.53
+      "wr_pct": 34.5,
+      "pnl_usd": -78.09
     },
     {
       "dia": "Domingo",
@@ -4616,11 +4645,11 @@
       "estrategia": "DISCRECIONAL",
       "volume": 0.04,
       "price_open": 1.06387,
-      "price_current": 1.06299,
-      "sl": 1.06447,
+      "price_current": 1.06312,
+      "sl": 1.06384,
       "tp": 1.05816,
       "swap": 0.0,
-      "profit_usd": 3.52,
+      "profit_usd": 3.0,
       "open_local": "2026-12-29 12:59:03"
     },
     {
@@ -4632,15 +4661,99 @@
       "estrategia": "DISCRECIONAL",
       "volume": 0.04,
       "price_open": 162.695,
-      "price_current": 162.726,
+      "price_current": 162.738,
       "sl": 162.645,
       "tp": 0.0,
       "swap": 0.0,
-      "profit_usd": 0.76,
+      "profit_usd": 1.06,
       "open_local": "2026-12-29 13:10:27"
+    },
+    {
+      "origen": "MANUAL",
+      "trade_id": "LIVE-C4EBE9",
+      "symbol": "US SP 500",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "volume": 0.2,
+      "price_open": 7388.94,
+      "price_current": 7393.05,
+      "sl": 7403.22,
+      "tp": 7320.89,
+      "swap": 0.0,
+      "profit_usd": -0.82,
+      "open_local": "2026-12-29 14:40:28"
+    },
+    {
+      "origen": "MANUAL",
+      "trade_id": "LIVE-66EA2B",
+      "symbol": "US Tech 100",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "volume": 0.2,
+      "price_open": 27785.0,
+      "price_current": 27791.8,
+      "sl": 27839.54,
+      "tp": 26840.03,
+      "swap": 0.0,
+      "profit_usd": -1.36,
+      "open_local": "2026-12-29 14:47:00"
     }
   ],
   "trades": [
+    {
+      "seq_id": 134,
+      "origen": "MANUAL",
+      "trade_id": "TR-E2BDE7A1",
+      "trade_key": "TR-E2BDE7A1",
+      "symbol": "US Tech 100",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "vol_in": 0.3,
+      "t_open": 1798569887,
+      "t_close": 1798569992,
+      "open_local": "2026-12-29 14:44:47",
+      "close_local": "2026-12-29 14:46:32",
+      "fecha_apertura": "2026-12-29",
+      "fecha_cierre": "2026-12-29",
+      "hora_apertura": 14,
+      "dia_semana_idx": 1,
+      "dia_semana": "Martes",
+      "sesion": "Nueva York",
+      "dur_min": 1.75,
+      "price_in": 27762.5,
+      "price_out": 27787.7,
+      "delta_precio": -25.2,
+      "gross_profit": -7.56,
+      "commission": 0.0,
+      "swap": 0.0,
+      "fee": 0.0,
+      "net_pnl": -7.56,
+      "resultado": "LOSS",
+      "etiqueta_cierre": "STOP_LOSS",
+      "parciales_n": 0,
+      "parciales_usd": 0.0,
+      "salidas": [
+        {
+          "hora_local": "2026-12-29 14:46:32",
+          "volumen": 0.3,
+          "precio": 27787.7,
+          "pnl_usd": -7.56,
+          "origen": "SL",
+          "es_parcial": false,
+          "comentario": "[sl 27787.61]"
+        }
+      ],
+      "ts_activado": false,
+      "ts_avance_max_r": null,
+      "ts_eventos": [],
+      "nota": "",
+      "etiqueta_nota": "",
+      "balance_despues_usd": 39.24,
+      "retorno_trade_pct": -16.15
+    },
     {
       "seq_id": 133,
       "origen": "MANUAL",
@@ -11979,96 +12092,96 @@
   "bot": {
     "estado": {
       "activo": true,
-      "actualizado_local": "2026-12-29 14:23:20 -04:00",
+      "actualizado_local": "2026-12-29 14:57:26 -04:00",
       "directiva_riesgo": "MICRO_CAPITAL_MAX_4.50_USD_HASTA_150_USD_CON_TS",
       "tope_microcapital_usd": 4.5,
       "umbral_actual": 0.6,
       "racha_perdidas_actual": 1,
-      "senales_auditadas_total": 640,
+      "senales_auditadas_total": 658,
       "miembros_activos_n": 28,
       "ordenes_limit_n": 0,
-      "presupuesto_diario_usd": 8.05,
-      "presupuesto_disponible_usd": 3.77,
+      "presupuesto_diario_usd": 6.53,
+      "presupuesto_disponible_usd": 2.25,
       "ultimas_senales": [
         {
-          "fecha_local": "2026-12-29 14:20:00",
-          "activo": "US_SP_500",
-          "tf": "M5",
-          "estrategia": "MAS_CRT",
-          "lado": "BUY",
-          "prob_ml": 0.492,
-          "decision": "DESCARTADA_ML",
-          "motivo": "prob=0.492 < umb=0.60"
-        },
-        {
-          "fecha_local": "2026-12-29 14:20:00",
-          "activo": "MRVL",
-          "tf": "M5",
-          "estrategia": "AQUARIUS",
+          "fecha_local": "2026-12-29 14:57:00",
+          "activo": "UK_100",
+          "tf": "M1",
+          "estrategia": "I8_MSS_BREAKER",
           "lado": "BUY",
           "prob_ml": 0.0,
           "decision": "VETO_SPREAD",
-          "motivo": "spread/SL=0.28 > 0.25 (spread=0.22, ref=0.01)"
+          "motivo": "spread/SL=0.39 > 0.25 (spread=1.28, ref=0.6)"
         },
         {
-          "fecha_local": "2026-12-29 14:20:00",
+          "fecha_local": "2026-12-29 14:56:04",
+          "activo": "UK_100",
+          "tf": "M1",
+          "estrategia": "I8_MSS_BREAKER",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD",
+          "motivo": "spread/SL=0.30 > 0.25 (spread=1.28, ref=0.6)"
+        },
+        {
+          "fecha_local": "2026-12-29 14:55:01",
+          "activo": "MRVL",
+          "tf": "M5",
+          "estrategia": "PATRON_DE_VELAS",
+          "lado": "BUY",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD_ANOMALO",
+          "motivo": "Spread anómalo 18.0x >= 3.0x del normal (vivo=0.18 vs ref=0.01; 24.3% del SL — horario ilíquido/shock)."
+        },
+        {
+          "fecha_local": "2026-12-29 14:55:01",
           "activo": "MRVL",
           "tf": "M5",
           "estrategia": "S4_OB_REENTRY",
           "lado": "BUY",
           "prob_ml": 0.0,
-          "decision": "VETO_SPREAD",
-          "motivo": "spread/SL=0.29 > 0.25 (spread=0.22, ref=0.01)"
+          "decision": "VETO_SPREAD_ANOMALO",
+          "motivo": "Spread anómalo 18.0x >= 3.0x del normal (vivo=0.18 vs ref=0.01; 24.9% del SL — horario ilíquido/shock)."
         },
         {
-          "fecha_local": "2026-12-29 14:10:01",
-          "activo": "US_SP_500",
+          "fecha_local": "2026-12-29 14:45:08",
+          "activo": "BABA",
+          "tf": "M5",
+          "estrategia": "CASCADA_MTF_SMC",
+          "lado": "SELL",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD_ANOMALO",
+          "motivo": "Spread anómalo 6.0x >= 3.0x del normal (vivo=0.06 vs ref=0.01; 17.0% del SL — horario ilíquido/shock)."
+        },
+        {
+          "fecha_local": "2026-12-29 14:45:08",
+          "activo": "BABA",
           "tf": "M5",
           "estrategia": "MAS_SWING_T",
-          "lado": "BUY",
+          "lado": "SELL",
           "prob_ml": 0.0,
-          "decision": "VETO_SMC_MURO_POI_OPUESTO",
-          "motivo": "BUY debajo/dentro de resistencia SMC fresca FVG [7402.77..7405.27] (respeto=44.8%)"
+          "decision": "VETO_SPREAD_ANOMALO",
+          "motivo": "Spread anómalo 6.0x >= 3.0x del normal (vivo=0.06 vs ref=0.01; 14.6% del SL — horario ilíquido/shock)."
         },
         {
-          "fecha_local": "2026-12-29 14:10:01",
+          "fecha_local": "2026-12-29 14:40:15",
+          "activo": "BABA",
+          "tf": "M5",
+          "estrategia": "MAS_SWING_T",
+          "lado": "SELL",
+          "prob_ml": 0.0,
+          "decision": "VETO_SPREAD_ANOMALO",
+          "motivo": "Spread anómalo 6.0x >= 3.0x del normal (vivo=0.06 vs ref=0.01; 15.8% del SL — horario ilíquido/shock)."
+        },
+        {
+          "fecha_local": "2026-12-29 14:40:05",
           "activo": "MRVL",
           "tf": "M5",
-          "estrategia": "REF_AQUARIUS",
+          "estrategia": "MAS_CRT",
           "lado": "BUY",
           "prob_ml": 0.0,
           "decision": "VETO_SPREAD",
-          "motivo": "spread/SL=0.27 > 0.25 (spread=0.21, ref=0.01)"
-        },
-        {
-          "fecha_local": "2026-12-29 14:10:01",
-          "activo": "MRVL",
-          "tf": "M5",
-          "estrategia": "REF_S4_OB_REENTRY",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SPREAD",
-          "motivo": "spread/SL=0.27 > 0.25 (spread=0.21, ref=0.01)"
-        },
-        {
-          "fecha_local": "2026-12-29 14:10:01",
-          "activo": "MRVL",
-          "tf": "M5",
-          "estrategia": "AQUARIUS",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SPREAD_ANOMALO",
-          "motivo": "Spread anómalo 21.0x >= 3.0x del normal (vivo=0.21 vs ref=0.01; 20.6% del SL — horario ilíquido/shock)."
-        },
-        {
-          "fecha_local": "2026-12-29 14:10:01",
-          "activo": "MRVL",
-          "tf": "M5",
-          "estrategia": "PATRON_CHARTISTA",
-          "lado": "BUY",
-          "prob_ml": 0.0,
-          "decision": "VETO_SPREAD_ANOMALO",
-          "motivo": "Spread anómalo 21.0x >= 3.0x del normal (vivo=0.21 vs ref=0.01; 18.1% del SL — horario ilíquido/shock)."
+          "motivo": "spread/SL=0.26 > 0.25 (spread=0.16, ref=0.01)"
         }
       ]
     },
