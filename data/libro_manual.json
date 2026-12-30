@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "AQUARIUS_PROFX_SUITE_2_0",
-  "actualizado_local": "2026-12-30 02:57:43 -04:00",
-  "actualizado_utc": "2026-12-30T06:57:43.871260+00:00",
+  "actualizado_local": "2026-12-30 04:57:29 -04:00",
+  "actualizado_utc": "2026-12-30T08:57:29.047401+00:00",
   "cuenta": {
     "alias": "AQUARIUS PROFX • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -13,10 +13,10 @@
     "capital_inicial_ciclo_usd": 51.79,
     "ancla_local": "2026-12-27T21:25:00-04:00",
     "balance_usd": 9.8,
-    "equity_usd": 16.17,
-    "flotante_manual_usd": 6.37,
+    "equity_usd": 19.93,
+    "flotante_manual_usd": 10.13,
     "flotante_bot_usd": 0.0,
-    "flotante_total_usd": 6.37,
+    "flotante_total_usd": 10.13,
     "posiciones_abiertas_n": 1,
     "posiciones_abiertas_bot_n": 0,
     "ordenes_limit_bot_n": 0,
@@ -40,7 +40,7 @@
       "disponible": true,
       "actualizado_local": "2026-12-29 14:15:44 -04:00",
       "semaforo": "AMBAR",
-      "motivo_semaforo": "Evento ALTO (USD) programado en 12.0h: FOMC Meeting Minutes.",
+      "motivo_semaforo": "Evento ALTO (USD) programado en 10.1h: FOMC Meeting Minutes.",
       "contadores": {
         "calendario_vigentes": 26,
         "altos_2h": 0,
@@ -54,7 +54,7 @@
         "impacto": "ALTO",
         "fecha_utc": "2026-12-30 19:00 UTC",
         "fecha_local": "2026-12-30 15:00 -04:00",
-        "minutos_restantes": 722,
+        "minutos_restantes": 603,
         "activos_sensibles": [
           "US TECH 100",
           "US SP 500",
@@ -73,7 +73,7 @@
           "impacto": "ALTO",
           "fecha_utc": "2026-12-30 19:00 UTC",
           "fecha_local": "2026-12-30 15:00 -04:00",
-          "minutos_restantes": 722,
+          "minutos_restantes": 603,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -86,51 +86,12 @@
           ]
         },
         {
-          "evento": "Nationwide HPI m/m",
-          "divisa": "GBP",
-          "impacto": "BAJO",
-          "fecha_utc": "2026-12-30 07:00 UTC",
-          "fecha_local": "2026-12-30 03:00 -04:00",
-          "minutos_restantes": 2,
-          "activos_sensibles": [
-            "UK 100",
-            "GBPUSD",
-            "GBPJPY",
-            "EURGBP"
-          ]
-        },
-        {
-          "evento": "KOF Economic Barometer",
-          "divisa": "CHF",
-          "impacto": "BAJO",
-          "fecha_utc": "2026-12-30 08:00 UTC",
-          "fecha_local": "2026-12-30 04:00 -04:00",
-          "minutos_restantes": 62,
-          "activos_sensibles": []
-        },
-        {
-          "evento": "Spanish Flash CPI y/y",
-          "divisa": "EUR",
-          "impacto": "BAJO",
-          "fecha_utc": "2026-12-30 08:00 UTC",
-          "fecha_local": "2026-12-30 04:00 -04:00",
-          "minutos_restantes": 62,
-          "activos_sensibles": [
-            "EUROPE 40",
-            "GERMANY 40",
-            "FRANCE 40",
-            "EURUSD",
-            "EURGBP",
-            "EURJPY"
-          ]
-        },
-        {
           "evento": "M3 Money Supply y/y",
           "divisa": "EUR",
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 09:00 UTC",
           "fecha_local": "2026-12-30 05:00 -04:00",
-          "minutos_restantes": 122,
+          "minutos_restantes": 3,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -146,7 +107,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 09:00 UTC",
           "fecha_local": "2026-12-30 05:00 -04:00",
-          "minutos_restantes": 122,
+          "minutos_restantes": 3,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -162,7 +123,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 14:45 UTC",
           "fecha_local": "2026-12-30 10:45 -04:00",
-          "minutos_restantes": 467,
+          "minutos_restantes": 348,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -180,7 +141,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-30 15:30 UTC",
           "fecha_local": "2026-12-30 11:30 -04:00",
-          "minutos_restantes": 512,
+          "minutos_restantes": 393,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -198,7 +159,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 00:00 UTC",
           "fecha_local": "2026-12-30 20:00 -04:00",
-          "minutos_restantes": 1022,
+          "minutos_restantes": 903,
           "activos_sensibles": [
             "JAPAN 225",
             "USDJPY",
@@ -212,7 +173,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 01:30 UTC",
           "fecha_local": "2026-12-30 21:30 -04:00",
-          "minutos_restantes": 1112,
+          "minutos_restantes": 993,
           "activos_sensibles": []
         },
         {
@@ -221,7 +182,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 01:30 UTC",
           "fecha_local": "2026-12-30 21:30 -04:00",
-          "minutos_restantes": 1112,
+          "minutos_restantes": 993,
           "activos_sensibles": []
         },
         {
@@ -230,7 +191,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 07:02 UTC",
           "fecha_local": "2026-12-31 03:02 -04:00",
-          "minutos_restantes": 1444,
+          "minutos_restantes": 1325,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -239,6 +200,51 @@
             "EURGBP",
             "EURJPY"
           ]
+        },
+        {
+          "evento": "Unemployment Claims",
+          "divisa": "USD",
+          "impacto": "BAJO",
+          "fecha_utc": "2026-12-31 13:30 UTC",
+          "fecha_local": "2026-12-31 09:30 -04:00",
+          "minutos_restantes": 1713,
+          "activos_sensibles": [
+            "US TECH 100",
+            "US SP 500",
+            "WALL STREET 30",
+            "XAUUSD",
+            "XAGUSD",
+            "BTCUSD",
+            "USDCAD",
+            "GBPUSD"
+          ]
+        },
+        {
+          "evento": "Natural Gas Storage",
+          "divisa": "USD",
+          "impacto": "BAJO",
+          "fecha_utc": "2026-12-31 15:30 UTC",
+          "fecha_local": "2026-12-31 11:30 -04:00",
+          "minutos_restantes": 1833,
+          "activos_sensibles": [
+            "US TECH 100",
+            "US SP 500",
+            "WALL STREET 30",
+            "XAUUSD",
+            "XAGUSD",
+            "BTCUSD",
+            "USDCAD",
+            "GBPUSD"
+          ]
+        },
+        {
+          "evento": "Bank Holiday",
+          "divisa": "NZD",
+          "impacto": "BAJO",
+          "fecha_utc": "2026-12-31 20:00 UTC",
+          "fecha_local": "2026-12-31 16:00 -04:00",
+          "minutos_restantes": 2103,
+          "activos_sensibles": []
         }
       ],
       "noticias": [
@@ -248,7 +254,7 @@
           "resumen": "President Donald Trump says the biggest danger to the U.S. is the Federal Reserve. But is anyone listening? Wall Street has tuned out the president’s attacks, and Democrats are vowing to block any Trump moves to exert influence.",
           "fecha_utc": "2026-12-28 20:59 UTC",
           "fecha_local": "2026-12-28 16:59",
-          "edad_min": 2039,
+          "edad_min": 2158,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -267,7 +273,7 @@
           "resumen": "The US Dollar (USD) remains in the driver’s seat amid a scarce economic docket this week, with traders eyeing the release of the minutes of the Federal Reserve’s last monetary policy meeting in December.",
           "fecha_utc": "2026-12-28 20:12 UTC",
           "fecha_local": "2026-12-28 16:12",
-          "edad_min": 2085,
+          "edad_min": 2205,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -286,7 +292,7 @@
           "resumen": "Goldman Sachs expects the Fed will squeeze in a rate cut by the end of 2027, but the bank is less cheery about the labor and housing markets.",
           "fecha_utc": "2026-12-28 15:01 UTC",
           "fecha_local": "2026-12-28 11:01",
-          "edad_min": 2397,
+          "edad_min": 2516,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -305,7 +311,7 @@
           "resumen": "The British Pound (GBP) posts losses against a firmer US Dollar (USD) on Monday, amid concerns about the US restrictions on chip exports to China and investors' bets on further Federal Reserve (Fed) interest rate hikes.",
           "fecha_utc": "2026-12-28 07:06 UTC",
           "fecha_local": "2026-12-28 03:06",
-          "edad_min": 2872,
+          "edad_min": 2991,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -324,7 +330,7 @@
           "resumen": "Silver price (XAG/USD) plummets over 2% at around $41.70 in the Asian session on Monday. The white metal faces intense selling pressure as financial markets are confident that the Federal Reserve (Fed) will maintain a hawkish stance in the ",
           "fecha_utc": "2026-12-28 04:06 UTC",
           "fecha_local": "2026-12-28 00:06",
-          "edad_min": 3051,
+          "edad_min": 3171,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -343,7 +349,7 @@
           "resumen": "Oil and gold industries look particularly vulnerable to crashing, according to this research",
           "fecha_utc": "2026-12-27 13:15 UTC",
           "fecha_local": "2026-12-27 09:15",
-          "edad_min": 3943,
+          "edad_min": 4062,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.75,
@@ -357,7 +363,7 @@
           "resumen": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”",
           "fecha_utc": "2026-12-24 13:05 UTC",
           "fecha_local": "2026-12-24 09:05",
-          "edad_min": 8273,
+          "edad_min": 8392,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -376,7 +382,7 @@
           "resumen": "The Japanese Yen (JPY) edges lower against the US Dollar (USD) in a calm pre-Christmas session on Thursday, as the hot US inflation and solid growth figures seen on Wednesday cemented hopes of further Federal Reserve (Fed) rate hikes next y",
           "fecha_utc": "2026-12-24 11:32 UTC",
           "fecha_local": "2026-12-24 07:32",
-          "edad_min": 8365,
+          "edad_min": 8485,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -4858,11 +4864,11 @@
       "estrategia": "DISCRECIONAL",
       "volume": 0.04,
       "price_open": 1.06387,
-      "price_current": 1.06225,
+      "price_current": 1.06131,
       "sl": 1.06384,
       "tp": 1.03763,
       "swap": -0.11,
-      "profit_usd": 6.37,
+      "profit_usd": 10.13,
       "open_local": "2026-12-29 12:59:03"
     }
   ],
