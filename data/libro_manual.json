@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "AQUARIUS_PROFX_SUITE_2_0",
-  "actualizado_local": "2026-12-31 10:57:31 -04:00",
-  "actualizado_utc": "2026-12-31T14:57:31.319454+00:00",
+  "actualizado_local": "2026-12-31 12:57:38 -04:00",
+  "actualizado_utc": "2026-12-31T16:57:38.656277+00:00",
   "cuenta": {
     "alias": "AQUARIUS PROFX • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -13,11 +13,11 @@
     "capital_inicial_ciclo_usd": 51.79,
     "ancla_local": "2026-12-27T21:25:00-04:00",
     "balance_usd": 10.29,
-    "equity_usd": 10.29,
-    "flotante_manual_usd": 0.0,
+    "equity_usd": 19.5,
+    "flotante_manual_usd": 9.21,
     "flotante_bot_usd": 0.0,
-    "flotante_total_usd": 0.0,
-    "posiciones_abiertas_n": 0,
+    "flotante_total_usd": 9.21,
+    "posiciones_abiertas_n": 1,
     "posiciones_abiertas_bot_n": 0,
     "ordenes_limit_bot_n": 0,
     "pnl_hoy_usd": -0.24,
@@ -49,49 +49,22 @@
         "flashes_total": 8
       },
       "proximo_evento_alto": {
-        "evento": "Natural Gas Storage",
-        "divisa": "USD",
+        "evento": "Bank Holiday",
+        "divisa": "NZD",
         "impacto": "BAJO",
-        "fecha_utc": "2026-12-31 15:30 UTC",
-        "fecha_local": "2026-12-31 11:30 -04:00",
-        "minutos_restantes": 32,
-        "activos_sensibles": [
-          "US TECH 100",
-          "US SP 500",
-          "WALL STREET 30",
-          "XAUUSD",
-          "XAGUSD",
-          "BTCUSD",
-          "USDCAD",
-          "GBPUSD"
-        ]
+        "fecha_utc": "2026-12-31 20:00 UTC",
+        "fecha_local": "2026-12-31 16:00 -04:00",
+        "minutos_restantes": 182,
+        "activos_sensibles": []
       },
       "calendario": [
-        {
-          "evento": "Natural Gas Storage",
-          "divisa": "USD",
-          "impacto": "BAJO",
-          "fecha_utc": "2026-12-31 15:30 UTC",
-          "fecha_local": "2026-12-31 11:30 -04:00",
-          "minutos_restantes": 32,
-          "activos_sensibles": [
-            "US TECH 100",
-            "US SP 500",
-            "WALL STREET 30",
-            "XAUUSD",
-            "XAGUSD",
-            "BTCUSD",
-            "USDCAD",
-            "GBPUSD"
-          ]
-        },
         {
           "evento": "Bank Holiday",
           "divisa": "NZD",
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 20:00 UTC",
           "fecha_local": "2026-12-31 16:00 -04:00",
-          "minutos_restantes": 302,
+          "minutos_restantes": 182,
           "activos_sensibles": []
         },
         {
@@ -100,7 +73,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 21:00 UTC",
           "fecha_local": "2026-12-31 17:00 -04:00",
-          "minutos_restantes": 362,
+          "minutos_restantes": 242,
           "activos_sensibles": []
         },
         {
@@ -109,7 +82,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 00:00 UTC",
           "fecha_local": "2026-12-31 20:00 -04:00",
-          "minutos_restantes": 542,
+          "minutos_restantes": 422,
           "activos_sensibles": [
             "JAPAN 225",
             "USDJPY",
@@ -123,7 +96,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 00:01 UTC",
           "fecha_local": "2026-12-31 20:01 -04:00",
-          "minutos_restantes": 543,
+          "minutos_restantes": 423,
           "activos_sensibles": []
         },
         {
@@ -132,7 +105,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 07:00 UTC",
           "fecha_local": "2027-01-01 03:00 -04:00",
-          "minutos_restantes": 962,
+          "minutos_restantes": 842,
           "activos_sensibles": []
         },
         {
@@ -141,7 +114,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 07:01 UTC",
           "fecha_local": "2027-01-01 03:01 -04:00",
-          "minutos_restantes": 963,
+          "minutos_restantes": 843,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -157,7 +130,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 07:02 UTC",
           "fecha_local": "2027-01-01 03:02 -04:00",
-          "minutos_restantes": 964,
+          "minutos_restantes": 844,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -173,7 +146,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 07:03 UTC",
           "fecha_local": "2027-01-01 03:03 -04:00",
-          "minutos_restantes": 965,
+          "minutos_restantes": 845,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -189,7 +162,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 08:00 UTC",
           "fecha_local": "2027-01-01 04:00 -04:00",
-          "minutos_restantes": 1022,
+          "minutos_restantes": 902,
           "activos_sensibles": [
             "UK 100",
             "GBPUSD",
@@ -203,7 +176,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 13:00 UTC",
           "fecha_local": "2027-01-01 09:00 -04:00",
-          "minutos_restantes": 1322,
+          "minutos_restantes": 1202,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -223,7 +196,7 @@
           "resumen": "President Donald Trump says the biggest danger to the U.S. is the Federal Reserve. But is anyone listening? Wall Street has tuned out the president’s attacks, and Democrats are vowing to block any Trump moves to exert influence.",
           "fecha_utc": "2026-12-28 20:59 UTC",
           "fecha_local": "2026-12-28 16:59",
-          "edad_min": 3959,
+          "edad_min": 4079,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -242,7 +215,7 @@
           "resumen": "The US Dollar (USD) remains in the driver’s seat amid a scarce economic docket this week, with traders eyeing the release of the minutes of the Federal Reserve’s last monetary policy meeting in December.",
           "fecha_utc": "2026-12-28 20:12 UTC",
           "fecha_local": "2026-12-28 16:12",
-          "edad_min": 4005,
+          "edad_min": 4125,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -261,7 +234,7 @@
           "resumen": "Goldman Sachs expects the Fed will squeeze in a rate cut by the end of 2027, but the bank is less cheery about the labor and housing markets.",
           "fecha_utc": "2026-12-28 15:01 UTC",
           "fecha_local": "2026-12-28 11:01",
-          "edad_min": 4317,
+          "edad_min": 4437,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -280,7 +253,7 @@
           "resumen": "The British Pound (GBP) posts losses against a firmer US Dollar (USD) on Monday, amid concerns about the US restrictions on chip exports to China and investors' bets on further Federal Reserve (Fed) interest rate hikes.",
           "fecha_utc": "2026-12-28 07:06 UTC",
           "fecha_local": "2026-12-28 03:06",
-          "edad_min": 4791,
+          "edad_min": 4912,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -299,7 +272,7 @@
           "resumen": "Silver price (XAG/USD) plummets over 2% at around $41.70 in the Asian session on Monday. The white metal faces intense selling pressure as financial markets are confident that the Federal Reserve (Fed) will maintain a hawkish stance in the ",
           "fecha_utc": "2026-12-28 04:06 UTC",
           "fecha_local": "2026-12-28 00:06",
-          "edad_min": 4971,
+          "edad_min": 5091,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -318,7 +291,7 @@
           "resumen": "Oil and gold industries look particularly vulnerable to crashing, according to this research",
           "fecha_utc": "2026-12-27 13:15 UTC",
           "fecha_local": "2026-12-27 09:15",
-          "edad_min": 5863,
+          "edad_min": 5983,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.75,
@@ -332,7 +305,7 @@
           "resumen": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”",
           "fecha_utc": "2026-12-24 13:05 UTC",
           "fecha_local": "2026-12-24 09:05",
-          "edad_min": 10193,
+          "edad_min": 10313,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -351,7 +324,7 @@
           "resumen": "The Japanese Yen (JPY) edges lower against the US Dollar (USD) in a calm pre-Christmas session on Thursday, as the hot US inflation and solid growth figures seen on Wednesday cemented hopes of further Federal Reserve (Fed) rate hikes next y",
           "fecha_utc": "2026-12-24 11:32 UTC",
           "fecha_local": "2026-12-24 07:32",
-          "edad_min": 10285,
+          "edad_min": 10405,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -366,6 +339,13 @@
         }
       ],
       "impacto_activos": [
+        {
+          "activo": "US TECH 100",
+          "clase": "INDICES_US",
+          "sesgo_macro": "NEUTRAL / VOLATIL",
+          "score": 0.0,
+          "lectura": "Volatilidad elevada en apertura NY y noticias de tasas/confianza; evitar perseguir rupturas sin confirmación."
+        },
         {
           "activo": "EURUSD",
           "clase": "FX_USD",
@@ -5229,7 +5209,24 @@
     }
   ],
   "flujos_post": [],
-  "posiciones_abiertas": [],
+  "posiciones_abiertas": [
+    {
+      "origen": "MANUAL",
+      "trade_id": "LIVE-6AE331",
+      "symbol": "US Tech 100",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "volume": 0.1,
+      "price_open": 27227.95,
+      "price_current": 27135.85,
+      "sl": 27223.33,
+      "tp": 26041.53,
+      "swap": 0.0,
+      "profit_usd": 9.21,
+      "open_local": "2026-12-31 11:50:37"
+    }
+  ],
   "trades": [
     {
       "seq_id": 157,
