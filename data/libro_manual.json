@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "AQUARIUS_PROFX_SUITE_2_0",
-  "actualizado_local": "2026-12-30 20:57:30 -04:00",
-  "actualizado_utc": "2026-12-31T00:57:30.771021+00:00",
+  "actualizado_local": "2026-12-30 22:57:51 -04:00",
+  "actualizado_utc": "2026-12-31T02:57:51.935443+00:00",
   "cuenta": {
     "alias": "AQUARIUS PROFX • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -12,21 +12,21 @@
     "es_cuenta_real": true,
     "capital_inicial_ciclo_usd": 51.79,
     "ancla_local": "2026-12-27T21:25:00-04:00",
-    "balance_usd": 40.6,
-    "equity_usd": 44.35,
-    "flotante_manual_usd": 3.75,
+    "balance_usd": 19.44,
+    "equity_usd": 23.14,
+    "flotante_manual_usd": 3.7,
     "flotante_bot_usd": 0.0,
-    "flotante_total_usd": 3.75,
+    "flotante_total_usd": 3.7,
     "posiciones_abiertas_n": 1,
     "posiciones_abiertas_bot_n": 0,
     "ordenes_limit_bot_n": 0,
-    "pnl_hoy_usd": 14.3,
-    "pnl_7d_usd": -7.7,
-    "pnl_mes_usd": -7.7,
+    "pnl_hoy_usd": -6.86,
+    "pnl_7d_usd": -28.86,
+    "pnl_mes_usd": -28.86,
     "pnl_hoy_bot_usd": 0,
     "pnl_7d_bot_usd": -14.36,
     "pnl_mes_bot_usd": -14.36,
-    "pnl_hoy_total_usd": 14.3
+    "pnl_hoy_total_usd": -6.86
   },
   "suite": {
     "marca": "AQUARIUS",
@@ -49,40 +49,29 @@
         "flashes_total": 8
       },
       "proximo_evento_alto": {
-        "evento": "Manufacturing PMI",
-        "divisa": "CNY",
+        "evento": "German Bank Holiday",
+        "divisa": "EUR",
         "impacto": "BAJO",
-        "fecha_utc": "2026-12-31 01:30 UTC",
-        "fecha_local": "2026-12-30 21:30 -04:00",
-        "minutos_restantes": 32,
-        "activos_sensibles": []
+        "fecha_utc": "2026-12-31 07:02 UTC",
+        "fecha_local": "2026-12-31 03:02 -04:00",
+        "minutos_restantes": 244,
+        "activos_sensibles": [
+          "EUROPE 40",
+          "GERMANY 40",
+          "FRANCE 40",
+          "EURUSD",
+          "EURGBP",
+          "EURJPY"
+        ]
       },
       "calendario": [
-        {
-          "evento": "Manufacturing PMI",
-          "divisa": "CNY",
-          "impacto": "BAJO",
-          "fecha_utc": "2026-12-31 01:30 UTC",
-          "fecha_local": "2026-12-30 21:30 -04:00",
-          "minutos_restantes": 32,
-          "activos_sensibles": []
-        },
-        {
-          "evento": "Non-Manufacturing PMI",
-          "divisa": "CNY",
-          "impacto": "BAJO",
-          "fecha_utc": "2026-12-31 01:30 UTC",
-          "fecha_local": "2026-12-30 21:30 -04:00",
-          "minutos_restantes": 32,
-          "activos_sensibles": []
-        },
         {
           "evento": "German Bank Holiday",
           "divisa": "EUR",
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 07:02 UTC",
           "fecha_local": "2026-12-31 03:02 -04:00",
-          "minutos_restantes": 364,
+          "minutos_restantes": 244,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -98,7 +87,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 13:30 UTC",
           "fecha_local": "2026-12-31 09:30 -04:00",
-          "minutos_restantes": 752,
+          "minutos_restantes": 632,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -116,7 +105,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 15:30 UTC",
           "fecha_local": "2026-12-31 11:30 -04:00",
-          "minutos_restantes": 872,
+          "minutos_restantes": 752,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -134,7 +123,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 20:00 UTC",
           "fecha_local": "2026-12-31 16:00 -04:00",
-          "minutos_restantes": 1142,
+          "minutos_restantes": 1022,
           "activos_sensibles": []
         },
         {
@@ -143,7 +132,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2026-12-31 21:00 UTC",
           "fecha_local": "2026-12-31 17:00 -04:00",
-          "minutos_restantes": 1202,
+          "minutos_restantes": 1082,
           "activos_sensibles": []
         },
         {
@@ -152,7 +141,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 00:00 UTC",
           "fecha_local": "2026-12-31 20:00 -04:00",
-          "minutos_restantes": 1382,
+          "minutos_restantes": 1262,
           "activos_sensibles": [
             "JAPAN 225",
             "USDJPY",
@@ -166,7 +155,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 00:01 UTC",
           "fecha_local": "2026-12-31 20:01 -04:00",
-          "minutos_restantes": 1383,
+          "minutos_restantes": 1263,
           "activos_sensibles": []
         },
         {
@@ -175,7 +164,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 07:00 UTC",
           "fecha_local": "2027-01-01 03:00 -04:00",
-          "minutos_restantes": 1802,
+          "minutos_restantes": 1682,
           "activos_sensibles": []
         },
         {
@@ -184,7 +173,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 07:01 UTC",
           "fecha_local": "2027-01-01 03:01 -04:00",
-          "minutos_restantes": 1803,
+          "minutos_restantes": 1683,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -200,7 +189,7 @@
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 07:02 UTC",
           "fecha_local": "2027-01-01 03:02 -04:00",
-          "minutos_restantes": 1804,
+          "minutos_restantes": 1684,
           "activos_sensibles": [
             "EUROPE 40",
             "GERMANY 40",
@@ -208,6 +197,36 @@
             "EURUSD",
             "EURGBP",
             "EURJPY"
+          ]
+        },
+        {
+          "evento": "Italian Bank Holiday",
+          "divisa": "EUR",
+          "impacto": "BAJO",
+          "fecha_utc": "2027-01-01 07:03 UTC",
+          "fecha_local": "2027-01-01 03:03 -04:00",
+          "minutos_restantes": 1685,
+          "activos_sensibles": [
+            "EUROPE 40",
+            "GERMANY 40",
+            "FRANCE 40",
+            "EURUSD",
+            "EURGBP",
+            "EURJPY"
+          ]
+        },
+        {
+          "evento": "Bank Holiday",
+          "divisa": "GBP",
+          "impacto": "BAJO",
+          "fecha_utc": "2027-01-01 08:00 UTC",
+          "fecha_local": "2027-01-01 04:00 -04:00",
+          "minutos_restantes": 1742,
+          "activos_sensibles": [
+            "UK 100",
+            "GBPUSD",
+            "GBPJPY",
+            "EURGBP"
           ]
         }
       ],
@@ -218,7 +237,7 @@
           "resumen": "President Donald Trump says the biggest danger to the U.S. is the Federal Reserve. But is anyone listening? Wall Street has tuned out the president’s attacks, and Democrats are vowing to block any Trump moves to exert influence.",
           "fecha_utc": "2026-12-28 20:59 UTC",
           "fecha_local": "2026-12-28 16:59",
-          "edad_min": 3119,
+          "edad_min": 3239,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -237,7 +256,7 @@
           "resumen": "The US Dollar (USD) remains in the driver’s seat amid a scarce economic docket this week, with traders eyeing the release of the minutes of the Federal Reserve’s last monetary policy meeting in December.",
           "fecha_utc": "2026-12-28 20:12 UTC",
           "fecha_local": "2026-12-28 16:12",
-          "edad_min": 3165,
+          "edad_min": 3286,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -256,7 +275,7 @@
           "resumen": "Goldman Sachs expects the Fed will squeeze in a rate cut by the end of 2027, but the bank is less cheery about the labor and housing markets.",
           "fecha_utc": "2026-12-28 15:01 UTC",
           "fecha_local": "2026-12-28 11:01",
-          "edad_min": 3477,
+          "edad_min": 3597,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -275,7 +294,7 @@
           "resumen": "The British Pound (GBP) posts losses against a firmer US Dollar (USD) on Monday, amid concerns about the US restrictions on chip exports to China and investors' bets on further Federal Reserve (Fed) interest rate hikes.",
           "fecha_utc": "2026-12-28 07:06 UTC",
           "fecha_local": "2026-12-28 03:06",
-          "edad_min": 3951,
+          "edad_min": 4072,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -294,7 +313,7 @@
           "resumen": "Silver price (XAG/USD) plummets over 2% at around $41.70 in the Asian session on Monday. The white metal faces intense selling pressure as financial markets are confident that the Federal Reserve (Fed) will maintain a hawkish stance in the ",
           "fecha_utc": "2026-12-28 04:06 UTC",
           "fecha_local": "2026-12-28 00:06",
-          "edad_min": 4131,
+          "edad_min": 4251,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -313,7 +332,7 @@
           "resumen": "Oil and gold industries look particularly vulnerable to crashing, according to this research",
           "fecha_utc": "2026-12-27 13:15 UTC",
           "fecha_local": "2026-12-27 09:15",
-          "edad_min": 5023,
+          "edad_min": 5143,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.75,
@@ -327,7 +346,7 @@
           "resumen": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”",
           "fecha_utc": "2026-12-24 13:05 UTC",
           "fecha_local": "2026-12-24 09:05",
-          "edad_min": 9353,
+          "edad_min": 9473,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -346,7 +365,7 @@
           "resumen": "The Japanese Yen (JPY) edges lower against the US Dollar (USD) in a calm pre-Christmas session on Thursday, as the hot US inflation and solid growth figures seen on Wednesday cemented hopes of further Federal Reserve (Fed) rate hikes next y",
           "fecha_utc": "2026-12-24 11:32 UTC",
           "fecha_local": "2026-12-24 07:32",
-          "edad_min": 9445,
+          "edad_min": 9565,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -406,26 +425,26 @@
       ]
     },
     "copiloto_cro": {
-      "estado_global": "AMBAR",
+      "estado_global": "ROJO",
       "fecha_local": "2026-12-30",
       "recordatorios": [
         {
           "id": "tope_diario",
           "titulo": "Tope de pérdida diaria",
-          "valor": "Manual -8% ($3.25) • Bot -20% ($8.12)",
-          "estado": "OK"
+          "valor": "Manual -8% ($1.56) • Bot -20% ($3.89)",
+          "estado": "ALERTA"
         },
         {
           "id": "riesgo_trade",
           "titulo": "Riesgo sugerido por operación",
-          "valor": "1%–2% ($0.41 a $0.81 USD)",
+          "valor": "1%–2% ($0.19 a $0.39 USD)",
           "estado": "OK"
         },
         {
           "id": "piso_ganancias",
           "titulo": "Piso protector de ganancias hoy",
-          "valor": "Día en verde ($+14.30): proteger al menos +$7.15",
-          "estado": "PROTEGER"
+          "valor": "Sin colchón diario aún: priorizar entradas A+ y respetar SL.",
+          "estado": "NEUTRO"
         }
       ],
       "checklist_base": [
@@ -439,7 +458,7 @@
         },
         {
           "id": "chk_riesgo",
-          "texto": "Riesgo por operación acotado a 1%–2% ($0.41–$0.81)."
+          "texto": "Riesgo por operación acotado a 1%–2% ($0.19–$0.39)."
         },
         {
           "id": "chk_corr",
@@ -448,6 +467,13 @@
       ],
       "alertas": [
         {
+          "codigo": "TILT_XAUUSD",
+          "nivel": "ROJO",
+          "categoria": "TILT / COOLDOWN",
+          "titulo": "Cooldown sugerido en XAUUSD",
+          "detalle": "2 pérdidas en XAUUSD en los últimos 30 min ($-21.70). Pausa recomendada de 30 min antes de reentrar."
+        },
+        {
           "codigo": "RACHA_DIA_US TECH 100",
           "nivel": "AMBAR",
           "categoria": "DISCIPLINA ACTIVO",
@@ -455,11 +481,11 @@
           "detalle": "Llevas 3 pérdidas hoy en US TECH 100. Evita sobre-operar este símbolo."
         },
         {
-          "codigo": "HORA_DEBIL_20",
+          "codigo": "HORA_DEBIL_22",
           "nivel": "AMBAR",
           "categoria": "VENTANA HORARIA",
-          "titulo": "Franja horaria débil (20:00 -04:00)",
-          "detalle": "Tu historial en la hora 20:00 muestra 8 trades, WR 12.5% y PnL $-19.42. Reduce lotaje o espera confirmación extra."
+          "titulo": "Franja horaria débil (22:00 -04:00)",
+          "detalle": "Tu historial en la hora 22:00 muestra 12 trades, WR 50.0% y PnL $-0.27. Reduce lotaje o espera confirmación extra."
         },
         {
           "codigo": "BOT_MICROCAPITAL",
@@ -503,21 +529,30 @@
   },
   "auditoria": {
     "cuadre_verificado": false,
-    "balance_reconstruido_usd": 29.73,
-    "balance_mt5_usd": 40.6,
+    "balance_reconstruido_usd": 8.57,
+    "balance_mt5_usd": 19.44,
     "diferencia_usd": -10.87,
-    "n_trades_manual": 147,
-    "pnl_manual_usd": -7.7,
+    "n_trades_manual": 150,
+    "pnl_manual_usd": -28.86,
     "n_trades_bot": 6,
     "pnl_bot_usd": -14.36,
-    "hash_datos": "d7333a6814a870599976470874042fa92ae622c4d63a15fd6506ddcc76f55536",
+    "hash_datos": "b5043b6031c88f80d740d5623795d0fdd19f2a2b8bc6247ff04a1fdf7bf80c57",
     "bloque": {
-      "bloque_n": 117,
-      "hash_actual": "d7333a6814a87059:a8d1b0aa1fc134ea19db2b69c8e33452742888aac22a1d23",
-      "hash_previo": "589784ac39593f2f:3a997a9082f4c65cc3e99007925c85240596e98bb3de99f8",
-      "sellado_local": "2026-12-30 17:30:25"
+      "bloque_n": 118,
+      "hash_actual": "b5043b6031c88f80:2c091507c32455d34a86157c7cfd29ce300f72709167ab70",
+      "hash_previo": "d7333a6814a87059:a8d1b0aa1fc134ea19db2b69c8e33452742888aac22a1d23",
+      "sellado_local": "2026-12-30 22:57:51"
     },
     "cadena_bloques": [
+      {
+        "id": 118,
+        "fecha_local": "2026-12-30 22:57:51",
+        "n_trades": 156,
+        "balance_usd": 19.44,
+        "pnl_neto_usd": -43.22,
+        "hash_snapshot": "b5043b6031c88f80:2c091507c32455d34a86157c7cfd29ce300f72709167ab70",
+        "hash_previo": "d7333a6814a87059:a8d1b0aa1fc134ea19db2b69c8e33452742888aac22a1d23"
+      },
       {
         "id": 117,
         "fecha_local": "2026-12-30 17:30:25",
@@ -580,36 +615,27 @@
         "pnl_neto_usd": -28.26,
         "hash_snapshot": "e8ac88be37d76d24:e5f84f000649bffba8285f2da6f17fc92389f85fb549bb95",
         "hash_previo": "054b61f2c983610e:a916a34fd5e2e2bb349a6694c48a3c9ff93a56e1f45bbe84"
-      },
-      {
-        "id": 110,
-        "fecha_local": "2026-12-29 15:06:05",
-        "n_trades": 141,
-        "balance_usd": 27.02,
-        "pnl_neto_usd": -28.28,
-        "hash_snapshot": "054b61f2c983610e:a916a34fd5e2e2bb349a6694c48a3c9ff93a56e1f45bbe84",
-        "hash_previo": "e2e832e611fb7d53:45b0def28e510c0f2dfc6657d0a2ae50219180b8d14d4812"
       }
     ]
   },
   "metricas": {
-    "n_trades": 147,
-    "wins": 61,
-    "losses": 85,
+    "n_trades": 150,
+    "wins": 62,
+    "losses": 87,
     "be": 1,
-    "win_rate_pct": 41.5,
-    "net_pnl_usd": -7.7,
-    "gross_profit_usd": 271.26,
-    "gross_loss_usd": 278.96,
+    "win_rate_pct": 41.33,
+    "net_pnl_usd": -28.86,
+    "gross_profit_usd": 271.8,
+    "gross_loss_usd": 300.66,
     "commission_usd": 0.0,
     "swap_usd": -3.92,
     "fee_usd": 0.0,
     "friccion_total_usd": -3.92,
-    "profit_factor": 0.97,
-    "expectancy_usd": -0.05,
-    "avg_win_usd": 4.45,
-    "avg_loss_usd": 3.28,
-    "payoff_ratio": 1.35,
+    "profit_factor": 0.9,
+    "expectancy_usd": -0.19,
+    "avg_win_usd": 4.38,
+    "avg_loss_usd": 3.46,
+    "payoff_ratio": 1.27,
     "best_trade_usd": 30.84,
     "worst_trade_usd": -15.14,
     "max_win_streak": 5,
@@ -617,30 +643,30 @@
     "max_loss_streak": 10,
     "max_loss_streak_usd": -31.4,
     "racha_actual": {
-      "tipo": "WIN",
+      "tipo": "LOSS",
       "n": 2,
-      "usd": 30.93
+      "usd": -21.7
     },
     "max_dd_usd": 171.76,
     "max_dd_pct": 92.88,
-    "ulcer_index": 48.538,
-    "recovery_factor": -0.04,
-    "calmar_ratio": -0.16,
-    "sharpe_trade": -0.009,
-    "sortino_trade": -0.018,
-    "std_dev_usd": 5.79,
-    "z_score": -2.139,
-    "ahpr": 1.0091,
-    "ghpr": 0.9989,
-    "gain_twr_pct": -14.87,
-    "gain_abs_pct": -14.87,
-    "pnl_ex_top3_usd": -76.0,
+    "ulcer_index": 49.401,
+    "recovery_factor": -0.17,
+    "calmar_ratio": -0.6,
+    "sharpe_trade": -0.033,
+    "sortino_trade": -0.059,
+    "std_dev_usd": 5.89,
+    "z_score": -2.183,
+    "ahpr": 1.0054,
+    "ghpr": 0.9946,
+    "gain_twr_pct": -55.73,
+    "gain_abs_pct": -55.73,
+    "pnl_ex_top3_usd": -97.16,
     "concentracion_top1_pct": 0.0,
-    "avg_dur_min": 50.7,
+    "avg_dur_min": 49.7,
     "med_dur_min": 18.1,
-    "avg_dur_win_min": 57.9,
-    "avg_dur_loss_min": 46.0,
-    "total_lots": 156.68,
+    "avg_dur_win_min": 57.0,
+    "avg_dur_loss_min": 45.0,
+    "total_lots": 156.74,
     "longs": {
       "n": 39,
       "wins": 14,
@@ -648,10 +674,10 @@
       "pnl_usd": -27.62
     },
     "shorts": {
-      "n": 108,
-      "wins": 47,
-      "wr_pct": 43.52,
-      "pnl_usd": 19.92
+      "n": 111,
+      "wins": 48,
+      "wr_pct": 43.24,
+      "pnl_usd": -1.24
     },
     "depositos_post_usd": 0,
     "retiros_post_usd": 0,
@@ -661,23 +687,23 @@
     "gestion_trailing_usd": 156.66
   },
   "metricas_total": {
-    "n_trades": 153,
-    "wins": 61,
-    "losses": 91,
+    "n_trades": 156,
+    "wins": 62,
+    "losses": 93,
     "be": 1,
-    "win_rate_pct": 39.87,
-    "net_pnl_usd": -22.06,
-    "gross_profit_usd": 271.26,
-    "gross_loss_usd": 293.32,
+    "win_rate_pct": 39.74,
+    "net_pnl_usd": -43.22,
+    "gross_profit_usd": 271.8,
+    "gross_loss_usd": 315.02,
     "commission_usd": 0.0,
     "swap_usd": -3.99,
     "fee_usd": 0.0,
     "friccion_total_usd": -3.99,
-    "profit_factor": 0.92,
-    "expectancy_usd": -0.14,
-    "avg_win_usd": 4.45,
-    "avg_loss_usd": 3.22,
-    "payoff_ratio": 1.38,
+    "profit_factor": 0.86,
+    "expectancy_usd": -0.28,
+    "avg_win_usd": 4.38,
+    "avg_loss_usd": 3.39,
+    "payoff_ratio": 1.29,
     "best_trade_usd": 30.84,
     "worst_trade_usd": -15.14,
     "max_win_streak": 5,
@@ -685,30 +711,30 @@
     "max_loss_streak": 13,
     "max_loss_streak_usd": -41.44,
     "racha_actual": {
-      "tipo": "WIN",
+      "tipo": "LOSS",
       "n": 2,
-      "usd": 30.93
+      "usd": -21.7
     },
     "max_dd_usd": 183.4,
     "max_dd_pct": 99.98,
-    "ulcer_index": 52.307,
-    "recovery_factor": -0.12,
-    "calmar_ratio": 17.95,
-    "sharpe_trade": -0.025,
-    "sortino_trade": -0.048,
-    "std_dev_usd": 5.71,
-    "z_score": -1.785,
-    "ahpr": 21.1966,
-    "ghpr": 1.0194,
-    "gain_twr_pct": 1794.25,
-    "gain_abs_pct": -42.6,
-    "pnl_ex_top3_usd": -90.36,
+    "ulcer_index": 52.148,
+    "recovery_factor": -0.24,
+    "calmar_ratio": 4.46,
+    "sharpe_trade": -0.048,
+    "sortino_trade": -0.086,
+    "std_dev_usd": 5.8,
+    "z_score": -1.83,
+    "ahpr": 20.8028,
+    "ghpr": 1.0109,
+    "gain_twr_pct": 446.04,
+    "gain_abs_pct": -83.45,
+    "pnl_ex_top3_usd": -111.52,
     "concentracion_top1_pct": 0.0,
-    "avg_dur_min": 59.7,
+    "avg_dur_min": 58.6,
     "med_dur_min": 18.1,
-    "avg_dur_win_min": 57.9,
-    "avg_dur_loss_min": 61.6,
-    "total_lots": 157.11,
+    "avg_dur_win_min": 57.0,
+    "avg_dur_loss_min": 60.3,
+    "total_lots": 157.17,
     "longs": {
       "n": 41,
       "wins": 14,
@@ -716,10 +742,10 @@
       "pnl_usd": -32.97
     },
     "shorts": {
-      "n": 112,
-      "wins": 47,
-      "wr_pct": 41.96,
-      "pnl_usd": 10.91
+      "n": 115,
+      "wins": 48,
+      "wr_pct": 41.74,
+      "pnl_usd": -10.25
     },
     "depositos_post_usd": 0,
     "retiros_post_usd": 0,
@@ -2504,6 +2530,42 @@
       "dd_pct": -76.16,
       "pnl_usd": 30.84,
       "symbol": "US Tech 100"
+    },
+    {
+      "idx": 148,
+      "label": "#148 XAUUSD",
+      "fecha": "2026-12-30",
+      "hora": "22:50",
+      "balance_usd": 44.63,
+      "gain_twr_pct": -13.83,
+      "dd_usd": -140.29,
+      "dd_pct": -75.87,
+      "pnl_usd": 0.54,
+      "symbol": "XAUUSD"
+    },
+    {
+      "idx": 149,
+      "label": "#149 XAUUSD",
+      "fecha": "2026-12-30",
+      "hora": "22:52",
+      "balance_usd": 38.01,
+      "gain_twr_pct": -26.61,
+      "dd_usd": -146.91,
+      "dd_pct": -79.45,
+      "pnl_usd": -6.62,
+      "symbol": "XAUUSD"
+    },
+    {
+      "idx": 150,
+      "label": "#150 XAUUSD",
+      "fecha": "2026-12-30",
+      "hora": "22:57",
+      "balance_usd": 22.93,
+      "gain_twr_pct": -55.73,
+      "dd_usd": -161.99,
+      "dd_pct": -87.6,
+      "pnl_usd": -15.08,
+      "symbol": "XAUUSD"
     }
   ],
   "curva_total": [
@@ -4354,6 +4416,42 @@
       "dd_pct": -0.0,
       "pnl_usd": 30.84,
       "symbol": "US Tech 100"
+    },
+    {
+      "idx": 148,
+      "label": "#148 XAUUSD",
+      "fecha": "2026-12-30",
+      "hora": "22:50",
+      "balance_usd": 30.27,
+      "gain_twr_pct": 1828.65,
+      "dd_usd": -151.93,
+      "dd_pct": -0.0,
+      "pnl_usd": 0.54,
+      "symbol": "XAUUSD"
+    },
+    {
+      "idx": 149,
+      "label": "#149 XAUUSD",
+      "fecha": "2026-12-30",
+      "hora": "22:52",
+      "balance_usd": 23.65,
+      "gain_twr_pct": 1406.86,
+      "dd_usd": -158.55,
+      "dd_pct": -21.87,
+      "pnl_usd": -6.62,
+      "symbol": "XAUUSD"
+    },
+    {
+      "idx": 150,
+      "label": "#150 XAUUSD",
+      "fecha": "2026-12-30",
+      "hora": "22:57",
+      "balance_usd": 8.57,
+      "gain_twr_pct": 446.04,
+      "dd_usd": -173.63,
+      "dd_pct": -71.69,
+      "pnl_usd": -15.08,
+      "symbol": "XAUUSD"
     }
   ],
   "dias": [
@@ -4474,27 +4572,27 @@
     {
       "fecha": "2026-12-30",
       "balance_inicio_usd": 15.43,
-      "balance_fin_usd": 29.73,
+      "balance_fin_usd": 8.57,
       "flujo_neto_usd": 0.0,
-      "n_trades": 7,
-      "wins": 3,
-      "losses": 4,
+      "n_trades": 10,
+      "wins": 4,
+      "losses": 6,
       "be": 0,
-      "win_rate_pct": 42.86,
-      "pnl_usd": 14.3,
-      "roi_pct": 92.68,
-      "profit_factor": 1.86,
-      "payoff_ratio": 2.48,
+      "win_rate_pct": 40.0,
+      "pnl_usd": -6.86,
+      "roi_pct": -44.46,
+      "profit_factor": 0.82,
+      "payoff_ratio": 1.23,
       "best_usd": 30.84,
-      "worst_usd": -4.82,
-      "max_dd_usd": 16.63,
-      "lots": 0.52,
-      "pnl_manual_usd": 14.3,
-      "roi_manual_pct": 92.68,
-      "n_trades_manual": 7,
-      "wins_manual": 3,
-      "losses_manual": 4,
-      "wr_manual_pct": 42.86,
+      "worst_usd": -15.08,
+      "max_dd_usd": 21.7,
+      "lots": 0.58,
+      "pnl_manual_usd": -6.86,
+      "roi_manual_pct": -44.46,
+      "n_trades_manual": 10,
+      "wins_manual": 4,
+      "losses_manual": 6,
+      "wr_manual_pct": 40.0,
       "parciales_n": 0,
       "trailing_n": 0,
       "pnl_bot_usd": 0.0,
@@ -4507,27 +4605,27 @@
       "max_dd_bot_usd": 0.0,
       "nota": "",
       "etiqueta_nota": "",
-      "hash_dia": "94ae43fd9fba"
+      "hash_dia": "a930dec87ca3"
     }
   ],
   "por_activo": [
     {
       "symbol": "XAUUSD",
-      "n_trades": 64,
-      "wins": 29,
-      "losses": 34,
-      "wr_pct": 45.31,
+      "n_trades": 67,
+      "wins": 30,
+      "losses": 36,
+      "wr_pct": 44.78,
       "longs_n": 14,
-      "shorts_n": 50,
-      "lots": 1.13,
-      "gross_profit_usd": 159.94,
-      "gross_loss_usd": 133.45,
+      "shorts_n": 53,
+      "lots": 1.19,
+      "gross_profit_usd": 160.48,
+      "gross_loss_usd": 155.15,
       "swap_usd": 0.4,
-      "net_pnl_usd": 26.49,
-      "profit_factor": 1.2,
-      "payoff_ratio": 1.41,
-      "expectancy_usd": 0.41,
-      "avg_dur_min": 20.7
+      "net_pnl_usd": 5.33,
+      "profit_factor": 1.03,
+      "payoff_ratio": 1.24,
+      "expectancy_usd": 0.08,
+      "avg_dur_min": 19.9
     },
     {
       "symbol": "Germany 40",
@@ -4870,10 +4968,10 @@
     {
       "hora": "22:00",
       "hora_num": 22,
-      "n_trades": 9,
-      "wins": 5,
-      "wr_pct": 55.6,
-      "pnl_usd": 20.89
+      "n_trades": 12,
+      "wins": 6,
+      "wr_pct": 50.0,
+      "pnl_usd": -0.27
     },
     {
       "hora": "23:00",
@@ -4887,10 +4985,10 @@
   "por_sesion": [
     {
       "sesion": "Asia / Sídney",
-      "n_trades": 34,
-      "wins": 13,
-      "wr_pct": 38.2,
-      "pnl_usd": -6.74
+      "n_trades": 37,
+      "wins": 14,
+      "wr_pct": 37.8,
+      "pnl_usd": -27.9
     },
     {
       "sesion": "Londres",
@@ -4938,10 +5036,10 @@
     },
     {
       "dia": "Miércoles",
-      "n_trades": 6,
-      "wins": 3,
-      "wr_pct": 50.0,
-      "pnl_usd": 19.12
+      "n_trades": 9,
+      "wins": 4,
+      "wr_pct": 44.4,
+      "pnl_usd": -2.04
     },
     {
       "dia": "Domingo",
@@ -4962,15 +5060,171 @@
       "estrategia": "DISCRECIONAL",
       "volume": 0.01,
       "price_open": 1.06387,
-      "price_current": 1.06001,
+      "price_current": 1.06006,
       "sl": 1.06263,
       "tp": 1.03763,
       "swap": -0.11,
-      "profit_usd": 3.75,
+      "profit_usd": 3.7,
       "open_local": "2026-12-29 12:59:03"
     }
   ],
   "trades": [
+    {
+      "seq_id": 150,
+      "origen": "MANUAL",
+      "trade_id": "TR-FDAEF228",
+      "trade_key": "TR-FDAEF228",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "vol_in": 0.02,
+      "t_open": 1798685603,
+      "t_close": 1798685870,
+      "open_local": "2026-12-30 22:53:23",
+      "close_local": "2026-12-30 22:57:50",
+      "fecha_apertura": "2026-12-30",
+      "fecha_cierre": "2026-12-30",
+      "hora_apertura": 22,
+      "dia_semana_idx": 2,
+      "dia_semana": "Miércoles",
+      "sesion": "Asia / Sídney",
+      "dur_min": 4.45,
+      "price_in": 3561.97,
+      "price_out": 3569.51,
+      "delta_precio": -7.54,
+      "gross_profit": -15.08,
+      "commission": 0.0,
+      "swap": 0.0,
+      "fee": 0.0,
+      "net_pnl": -15.08,
+      "resultado": "LOSS",
+      "etiqueta_cierre": "STOP_LOSS",
+      "parciales_n": 0,
+      "parciales_usd": 0.0,
+      "salidas": [
+        {
+          "hora_local": "2026-12-30 22:57:50",
+          "volumen": 0.02,
+          "precio": 3569.51,
+          "pnl_usd": -15.08,
+          "origen": "SL",
+          "es_parcial": false,
+          "comentario": "[sl 3569.02]"
+        }
+      ],
+      "ts_activado": false,
+      "ts_avance_max_r": null,
+      "ts_eventos": [],
+      "nota": "",
+      "etiqueta_nota": "",
+      "balance_despues_usd": 22.93,
+      "retorno_trade_pct": -39.67
+    },
+    {
+      "seq_id": 149,
+      "origen": "MANUAL",
+      "trade_id": "TR-39CF386D",
+      "trade_key": "TR-39CF386D",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "vol_in": 0.02,
+      "t_open": 1798685536,
+      "t_close": 1798685569,
+      "open_local": "2026-12-30 22:52:16",
+      "close_local": "2026-12-30 22:52:49",
+      "fecha_apertura": "2026-12-30",
+      "fecha_cierre": "2026-12-30",
+      "hora_apertura": 22,
+      "dia_semana_idx": 2,
+      "dia_semana": "Miércoles",
+      "sesion": "Asia / Sídney",
+      "dur_min": 0.55,
+      "price_in": 3558.8,
+      "price_out": 3562.11,
+      "delta_precio": -3.31,
+      "gross_profit": -6.62,
+      "commission": 0.0,
+      "swap": 0.0,
+      "fee": 0.0,
+      "net_pnl": -6.62,
+      "resultado": "LOSS",
+      "etiqueta_cierre": "STOP_LOSS",
+      "parciales_n": 0,
+      "parciales_usd": 0.0,
+      "salidas": [
+        {
+          "hora_local": "2026-12-30 22:52:49",
+          "volumen": 0.02,
+          "precio": 3562.11,
+          "pnl_usd": -6.62,
+          "origen": "SL",
+          "es_parcial": false,
+          "comentario": "[sl 3562.11]"
+        }
+      ],
+      "ts_activado": false,
+      "ts_avance_max_r": null,
+      "ts_eventos": [],
+      "nota": "",
+      "etiqueta_nota": "",
+      "balance_despues_usd": 38.01,
+      "retorno_trade_pct": -14.83
+    },
+    {
+      "seq_id": 148,
+      "origen": "MANUAL",
+      "trade_id": "TR-355F9E8D",
+      "trade_key": "TR-355F9E8D",
+      "symbol": "XAUUSD",
+      "side": "SELL",
+      "timeframe": "MANUAL",
+      "estrategia": "DISCRECIONAL",
+      "vol_in": 0.02,
+      "t_open": 1798685241,
+      "t_close": 1798685402,
+      "open_local": "2026-12-30 22:47:21",
+      "close_local": "2026-12-30 22:50:02",
+      "fecha_apertura": "2026-12-30",
+      "fecha_cierre": "2026-12-30",
+      "hora_apertura": 22,
+      "dia_semana_idx": 2,
+      "dia_semana": "Miércoles",
+      "sesion": "Asia / Sídney",
+      "dur_min": 2.68,
+      "price_in": 3552.94,
+      "price_out": 3552.67,
+      "delta_precio": 0.27,
+      "gross_profit": 0.54,
+      "commission": 0.0,
+      "swap": 0.0,
+      "fee": 0.0,
+      "net_pnl": 0.54,
+      "resultado": "WIN",
+      "etiqueta_cierre": "SL_EN_GANANCIA",
+      "parciales_n": 0,
+      "parciales_usd": 0.0,
+      "salidas": [
+        {
+          "hora_local": "2026-12-30 22:50:02",
+          "volumen": 0.02,
+          "precio": 3552.67,
+          "pnl_usd": 0.54,
+          "origen": "SL",
+          "es_parcial": false,
+          "comentario": "[sl 3552.68]"
+        }
+      ],
+      "ts_activado": false,
+      "ts_avance_max_r": null,
+      "ts_eventos": [],
+      "nota": "",
+      "etiqueta_nota": "",
+      "balance_despues_usd": 44.63,
+      "retorno_trade_pct": 1.22
+    },
     {
       "seq_id": 147,
       "origen": "MANUAL",
