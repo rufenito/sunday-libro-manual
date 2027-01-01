@@ -1,8 +1,8 @@
 {
   "version_tag": "SUNDAY_4_0_EXP",
   "schema_version": "AQUARIUS_PROFX_SUITE_2_0",
-  "actualizado_local": "2027-01-01 02:57:45 -04:00",
-  "actualizado_utc": "2027-01-01T06:57:45.246418+00:00",
+  "actualizado_local": "2027-01-01 04:57:29 -04:00",
+  "actualizado_utc": "2027-01-01T08:57:29.893039+00:00",
   "cuenta": {
     "alias": "AQUARIUS PROFX • Cuenta Real",
     "etiqueta_broker": "Cuenta Real USD • 1:1000",
@@ -50,92 +50,30 @@
       },
       "proximo_evento_alto": {
         "evento": "Bank Holiday",
-        "divisa": "CHF",
+        "divisa": "USD",
         "impacto": "BAJO",
-        "fecha_utc": "2027-01-01 07:00 UTC",
-        "fecha_local": "2027-01-01 03:00 -04:00",
-        "minutos_restantes": 2,
-        "activos_sensibles": []
+        "fecha_utc": "2027-01-01 13:00 UTC",
+        "fecha_local": "2027-01-01 09:00 -04:00",
+        "minutos_restantes": 243,
+        "activos_sensibles": [
+          "US TECH 100",
+          "US SP 500",
+          "WALL STREET 30",
+          "XAUUSD",
+          "XAGUSD",
+          "BTCUSD",
+          "USDCAD",
+          "GBPUSD"
+        ]
       },
       "calendario": [
-        {
-          "evento": "Bank Holiday",
-          "divisa": "CHF",
-          "impacto": "BAJO",
-          "fecha_utc": "2027-01-01 07:00 UTC",
-          "fecha_local": "2027-01-01 03:00 -04:00",
-          "minutos_restantes": 2,
-          "activos_sensibles": []
-        },
-        {
-          "evento": "French Bank Holiday",
-          "divisa": "EUR",
-          "impacto": "BAJO",
-          "fecha_utc": "2027-01-01 07:01 UTC",
-          "fecha_local": "2027-01-01 03:01 -04:00",
-          "minutos_restantes": 3,
-          "activos_sensibles": [
-            "EUROPE 40",
-            "GERMANY 40",
-            "FRANCE 40",
-            "EURUSD",
-            "EURGBP",
-            "EURJPY"
-          ]
-        },
-        {
-          "evento": "German Bank Holiday",
-          "divisa": "EUR",
-          "impacto": "BAJO",
-          "fecha_utc": "2027-01-01 07:02 UTC",
-          "fecha_local": "2027-01-01 03:02 -04:00",
-          "minutos_restantes": 4,
-          "activos_sensibles": [
-            "EUROPE 40",
-            "GERMANY 40",
-            "FRANCE 40",
-            "EURUSD",
-            "EURGBP",
-            "EURJPY"
-          ]
-        },
-        {
-          "evento": "Italian Bank Holiday",
-          "divisa": "EUR",
-          "impacto": "BAJO",
-          "fecha_utc": "2027-01-01 07:03 UTC",
-          "fecha_local": "2027-01-01 03:03 -04:00",
-          "minutos_restantes": 5,
-          "activos_sensibles": [
-            "EUROPE 40",
-            "GERMANY 40",
-            "FRANCE 40",
-            "EURUSD",
-            "EURGBP",
-            "EURJPY"
-          ]
-        },
-        {
-          "evento": "Bank Holiday",
-          "divisa": "GBP",
-          "impacto": "BAJO",
-          "fecha_utc": "2027-01-01 08:00 UTC",
-          "fecha_local": "2027-01-01 04:00 -04:00",
-          "minutos_restantes": 62,
-          "activos_sensibles": [
-            "UK 100",
-            "GBPUSD",
-            "GBPJPY",
-            "EURGBP"
-          ]
-        },
         {
           "evento": "Bank Holiday",
           "divisa": "USD",
           "impacto": "BAJO",
           "fecha_utc": "2027-01-01 13:00 UTC",
           "fecha_local": "2027-01-01 09:00 -04:00",
-          "minutos_restantes": 362,
+          "minutos_restantes": 243,
           "activos_sensibles": [
             "US TECH 100",
             "US SP 500",
@@ -155,7 +93,7 @@
           "resumen": "President Donald Trump says the biggest danger to the U.S. is the Federal Reserve. But is anyone listening? Wall Street has tuned out the president’s attacks, and Democrats are vowing to block any Trump moves to exert influence.",
           "fecha_utc": "2026-12-28 20:59 UTC",
           "fecha_local": "2026-12-28 16:59",
-          "edad_min": 4919,
+          "edad_min": 5038,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -174,7 +112,7 @@
           "resumen": "The US Dollar (USD) remains in the driver’s seat amid a scarce economic docket this week, with traders eyeing the release of the minutes of the Federal Reserve’s last monetary policy meeting in December.",
           "fecha_utc": "2026-12-28 20:12 UTC",
           "fecha_local": "2026-12-28 16:12",
-          "edad_min": 4965,
+          "edad_min": 5085,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -193,7 +131,7 @@
           "resumen": "Goldman Sachs expects the Fed will squeeze in a rate cut by the end of 2027, but the bank is less cheery about the labor and housing markets.",
           "fecha_utc": "2026-12-28 15:01 UTC",
           "fecha_local": "2026-12-28 11:01",
-          "edad_min": 5277,
+          "edad_min": 5396,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": 0.5,
@@ -212,7 +150,7 @@
           "resumen": "The British Pound (GBP) posts losses against a firmer US Dollar (USD) on Monday, amid concerns about the US restrictions on chip exports to China and investors' bets on further Federal Reserve (Fed) interest rate hikes.",
           "fecha_utc": "2026-12-28 07:06 UTC",
           "fecha_local": "2026-12-28 03:06",
-          "edad_min": 5752,
+          "edad_min": 5871,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -231,7 +169,7 @@
           "resumen": "Silver price (XAG/USD) plummets over 2% at around $41.70 in the Asian session on Monday. The white metal faces intense selling pressure as financial markets are confident that the Federal Reserve (Fed) will maintain a hawkish stance in the ",
           "fecha_utc": "2026-12-28 04:06 UTC",
           "fecha_local": "2026-12-28 00:06",
-          "edad_min": 5931,
+          "edad_min": 6051,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -250,7 +188,7 @@
           "resumen": "Oil and gold industries look particularly vulnerable to crashing, according to this research",
           "fecha_utc": "2026-12-27 13:15 UTC",
           "fecha_local": "2026-12-27 09:15",
-          "edad_min": 6823,
+          "edad_min": 6942,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.75,
@@ -264,7 +202,7 @@
           "resumen": "As a new Congress prepares to take over, the OpenAI CEO outlined his vision for a federal agency that “will have to place limits on how smart AI can be relative to people.”",
           "fecha_utc": "2026-12-24 13:05 UTC",
           "fecha_local": "2026-12-24 09:05",
-          "edad_min": 11153,
+          "edad_min": 11272,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
@@ -283,7 +221,7 @@
           "resumen": "The Japanese Yen (JPY) edges lower against the US Dollar (USD) in a calm pre-Christmas session on Thursday, as the hot US inflation and solid growth figures seen on Wednesday cemented hopes of further Federal Reserve (Fed) rate hikes next y",
           "fecha_utc": "2026-12-24 11:32 UTC",
           "fecha_local": "2026-12-24 07:32",
-          "edad_min": 11245,
+          "edad_min": 11365,
           "urgencia": "FLASH",
           "impacto": "CRITICO",
           "score_sentimiento": -0.5,
